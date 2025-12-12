@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Paste this at the END of <head> (after all other CSS) -->
+<style>
+/* Strong, last-resort rules to make nav text fully green and remove faded look */
+body.estimator-page #menu .navbar-brand,
+body.estimator-page #menu .navbar-nav > li > a,
+body.estimator-page #menu .navbar-nav > li > a:link,
+body.estimator-page #menu .navbar-nav > li > a:visited,
+body.estimator-page #menu .navbar-nav > li.active > a,
+body.estimator-page #menu .navbar-nav > li.disabled > a {
+  color: #a4c639 !important;       /* green */
+  opacity: 1 !important;           /* ensure not faded */
+  filter: none !important;         /* in case theme used filter/alpha */
+  text-shadow: none !important;    /* remove any ghost shadow that lightens text */
+  pointer-events: auto !important; /* in case item was disabled */
+}
+
+/* Also force hover/focus to remain green (no grey on hover) */
+body.estimator-page #menu .navbar-nav > li > a:hover,
+body.estimator-page #menu .navbar-nav > li > a:focus,
+body.estimator-page #menu .navbar-brand:hover,
+body.estimator-page #menu .navbar-brand:focus {
+  color: #8fa12e !important; /* slightly darker on hover if you want; change to #a4c639 to keep same */
+  opacity: 1 !important;
+}
+
+/* Super-specific fallback if the theme uses .navbar-default or other classes */
+body.estimator-page .navbar-default .navbar-nav > li > a {
+  color: #a4c639 !important;
+  opacity: 1 !important;
+}
+</style>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Dwell — Estimator</title>
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <!-- Favicons -->
+  <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="img/apple-touch-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="img/apple-touch-icon-114x114.png">
+
+  <!-- Bootstrap / site CSS -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+  <link rel="stylesheet" type="text/css" href="fonts/font-awesome/css/font-awesome.css">
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <link rel="stylesheet" type="text/css" href="css/nivo-lightbox/nivo-lightbox.css">
+  <link rel="stylesheet" type="text/css" href="css/nivo-lightbox/default.css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+  <!-- ===== Scoped fixes + estimator CSS (kept your styles, only placed properly) ===== -->
+  <style>
+/* Force COST ESTIMATOR menu item to always be green */
+.navbar-nav li a[href="esitmator.html"] {
+    color: #a4c639 !important;
+    opacity: 1 !important;
+}
+
+/* Also force the active menu item to be green */
+.navbar-nav > li.active > a {
+    color: #a4c639 !important;
+    opacity: 1 !important;
+}
+
+/* Remove ghost background for estimator page (only when body has estimator-page) */
+body.estimator-page {
+    background-image: none !important;
+    background: #ffffff !important;
+}
+#header, .intro, .overlay {
+    background-image: none !important;
+    background: #ffffff !important;
+}
+
+/* Fix faded COST ESTIMATOR heading */
+#cost-estimator h2,
+#cost-estimator .header h2 {
+    color: #a4c639 !important;
+    opacity: 1 !important;
+}
+
+/* Make DESIGN DWELL permanently green */
+.navbar-brand {
+    color: #a4c639 !important;
+    opacity: 1 !important;
+}
+
+/* Make ALL navbar links permanently green */
+.navbar-nav > li > a {
+    color: #a4c639 !important;
+    opacity: 1 !important;
+}
+
+/* Prevent hover effects from changing color */
+.navbar-nav > li > a:hover,
+.navbar-nav > li > a:focus,
+.navbar-brand:hover,
+.navbar-brand:focus {
+    color: #a4c639 !important;
+    opacity: 1 !important;
+}
+
+/* If Estimator was faded due to disabled state */
+.navbar-nav > li.disabled > a {
+    color: #a4c639 !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Center estimator section and limit max width */
+#cost-estimator-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+#cost-estimator {
+    max-width: 1100px;
+    width: 100%;
+}
+#cost-estimator .card {
+    margin: 0 auto;
+}
+
+/* Estimator alignment fixes (scoped) */
+#cost-estimator .card-body { display: flex; gap: 30px; align-items:flex-start; padding: 34px 42px !important; }
+#cost-estimator .col-lg-7 { flex: 1 1 0; max-width: 68%; padding-right: 0; }
+#cost-estimator aside.col-lg-5 { flex: 0 0 32%; max-width: 32%; }
+
+/* Force left column form rows to flow vertically with even spacing */
+#cost-estimator .col-lg-7 > .mb-3,
+#cost-estimator .col-lg-7 .form-row,
+#cost-estimator .col-lg-7 .mb-3 { margin-bottom: 22px !important; }
+
+/* Make inputs comfortable and consistent */
+#cost-estimator .form-control,
+#cost-estimator .form-select { display:block !important; width:100% !important; box-sizing:border-box !important; }
+
+/* Pill group and pill visuals */
+#cost-estimator .pill-group { display:flex; flex-wrap:wrap; gap:12px 14px; align-items:flex-start; margin-top:8px; margin-bottom:4px; }
+#cost-estimator .option-pill,
+#cost-estimator .pill {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  padding:10px 18px !important;
+  border-radius:999px !important;
+  min-height:44px;
+  box-sizing:border-box;
+  font-weight:700;
+  transition:transform .12s ease, box-shadow .12s ease;
+  white-space:nowrap;
+}
+#cost-estimator .option-pill.active,
+#cost-estimator .pill.active { transform: translateY(-2px); }
+
+#cost-estimator .pill-column { display:flex; flex-direction:column; gap:12px; }
+#cost-estimator .extras-and-style { display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start; }
+#cost-estimator .calc-area { display:flex; justify-content:flex-start; margin-top:12px; }
+
+/* Remove stray absolute/fixed positioning inherited from theme */
+#cost-estimator .option-pill,
+#cost-estimator .pill { position:relative !important; margin:0 !important; }
+
+/* Small screen responsive */
+@media (max-width:991px) {
+  #cost-estimator .card-body { flex-direction:column; }
+  #cost-estimator .col-lg-7, #cost-estimator aside.col-lg-5 { max-width:100%; flex-basis:100%; }
+  #cost-estimator .extras-and-style { flex-direction:column; }
+  #cost-estimator .pill-group { gap:10px; }
+  #cost-estimator .option-pill, #cost-estimator .pill { padding:10px 12px; min-height:40px; }
+  #cost-estimator .calc-area { justify-content:center; }
+}
+
+/* === Your original polished estimator CSS kept below (scoped) === */
+/* Strongly scoped so it doesn't affect site-wide styles */
+#cost-estimator { margin: 72px 0 90px; font-family: 'Roboto', Arial, sans-serif; }
+
+/* Card container */
+#cost-estimator .card {
+  background: #ffffff !important;
+  border-radius: 22px !important;
+  overflow: visible;
+  box-shadow: 0 28px 60px rgba(18,18,18,0.08) !important;
+  border: 0 !important;
+}
+
+/* Header */
+#cost-estimator .card-header {
+  background: linear-gradient(90deg, #3f9b6a, #74c08f) !important;
+  color: #ffffff !important;
+  padding: 30px 36px !important;
+  border-radius: 22px 22px 0 0 !important;
+  border-bottom: 0 !important;
+}
+#cost-estimator .card-header h5 { margin:0; font-size:24px; font-weight:800; letter-spacing:0.3px; }
+#cost-estimator .card-header small { opacity:0.95; color: rgba(255,255,255,0.95); display:block; margin-top:6px; font-weight:500; }
+
+/* Card body layout */
+#cost-estimator .card-body { padding: 34px 42px !important; }
+#cost-estimator .col-lg-7 { padding-right: 44px; }
+
+/* Inputs */
+#cost-estimator .form-control, #cost-estimator .form-select {
+  border-radius: 10px !important;
+  border: 1px solid #e9ecef !important;
+  padding: 12px 14px !important;
+  height: auto !important;
+  box-shadow: none !important;
+  font-size: 15px !important;
+}
+#cost-estimator .form-control:focus, #cost-estimator .form-select:focus {
+  outline: none !important;
+  box-shadow: 0 10px 30px rgba(50,110,75,0.06) !important;
+  border-color: rgba(63,155,106,0.9) !important;
+}
+
+/* Labels */
+#cost-estimator .form-label { color:#5b5b5b; font-weight:700; margin-bottom:8px; display:block; }
+
+/* Pill controls (selects & checkboxes) */
+#cost-estimator .option-pill, #cost-estimator .pill {
+  display:inline-block;
+  margin:6px 8px 6px 0;
+  padding:10px 18px;
+  border-radius:999px;
+  border:1px solid rgba(20,20,20,0.06);
+  background:#fff;
+  color:#3a3a3a;
+  font-weight:700;
+  cursor:pointer;
+  transition: all .12s ease;
+  box-shadow: none;
+}
+#cost-estimator .option-pill.active, #cost-estimator .pill.active {
+  background: linear-gradient(90deg,#3f9b6a,#3f9b6a) !important;
+  color:#fff !important;
+  border-color: transparent !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(50,110,75,0.12) !important;
+}
+
+/* Summary / right panel */
+#cost-estimator .bg-light {
+  background: #fbfbfb !important;
+  border-radius: 12px !important;
+  padding: 22px !important;
+  border: 1px solid #f0f0f0 !important;
+}
+
+/* Buttons */
+#cost-estimator .btn-success {
+  background: linear-gradient(90deg,#3f9b6a,#1f8f60) !important;
+  border: 0 !important;
+  padding: 12px 22px !important;
+  border-radius: 12px !important;
+  font-weight:800 !important;
+  box-shadow: 0 14px 30px rgba(31,143,96,0.12) !important;
+}
+#cost-estimator .btn-default, #cost-estimator .btn-outline-secondary {
+  border-radius: 8px !important;
+  border: 1px solid #ddd !important;
+  background: #fff !important;
+  color: #333 !important;
+}
+
+/* Result numbers */
+#cost-estimator #ce-total { font-weight:900; color:#297f54 !important; }
+
+/* Small helpers */
+#cost-estimator .small { font-size:13px; color:#6b6b6b; }
+
+/* Responsive tweaks */
+@media (max-width: 991px) {
+  #cost-estimator .card { border-radius: 16px !important; padding: 14px !important; }
+  #cost-estimator .card-body { padding: 20px !important; }
+  #cost-estimator .col-lg-7 { padding-right: 0; }
+  #cost-estimator .option-pill, #cost-estimator .pill { padding:8px 12px; }
+}
+  </style>
+  <!-- ===== end scoped CSS ===== -->
+</head>
+
+<body id="page-top" class="estimator-page" data-spy="scroll" data-target=".navbar-fixed-top">
+  <!-- Navigation (same as index) -->
+  <nav id="menu" class="navbar navbar-default navbar-fixed-top">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+          data-target="#bs-example-navbar-collapse-1"> <span class="sr-only">Toggle navigation</span> <span
+            class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+        <a class="navbar-brand page-scroll" href="index.html">Design Dwell</a>
+      </div>
+
+      <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html#services" class="page-scroll">Services</a></li>
+          <li><a href="portfoilo.html">Projects</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="cart.html">Cart</a></li></li>
+          <!-- Estimator tab - active -->
+          <li class="active"><a href="esitmator.html">Cost Estimator</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Small top spacing to make room for fixed navbar -->
+  <div style="height:70px"></div>
+
+  <!-- ESTIMATOR SECTION -->
+  <section id="cost-estimator-wrapper">
+  <div id="cost-estimator" class="container">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <div>
+          <h5>Interior Design Cost Estimator</h5>
+          <small style="opacity:.9; display:block; margin-top:6px">Quick estimate for rooms, styles and material quality</small>
+        </div>
+        <div class="text-right"><small>Currency: <strong id="ce-currency">₹</strong></small></div>
+      </div>
+
+      <div class="card-body">
+        <div class="row">
+          <!-- INPUTS -->
+          <div class="col-lg-7">
+            <div class="mb-3">
+              <label class="form-label">Specify room size</label>
+              <div class="row">
+                <div class="col-xs-6"><input id="ce-length" class="form-control" type="number" min="0" placeholder="Length (meters)"></div>
+                <div class="col-xs-6"><input id="ce-width" class="form-control" type="number" min="0" placeholder="Width (meters)"></div>
+              </div>
+              <small class="text-muted">Or enter total area below (overrides length × width)</small>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Area (sqm)</label>
+              <input id="ce-area" class="form-control mb-2" type="number" min="0" placeholder="Total area in square meters">
+              <div class="row">
+                <div class="col-xs-6">
+                  <label class="form-label">Number of rooms</label>
+                  <input id="ce-rooms" class="form-control" type="number" min="1" step="1" value="1">
+                </div>
+                <div class="col-xs-6">
+                  <label class="form-label">Design style</label>
+                  <select id="ce-style" class="form-select">
+                    <option value="minimal">Minimal / Budget</option>
+                    <option value="modern" selected>Modern</option>
+                    <option value="classic">Classic</option>
+                    <option value="luxury">Luxury / Premium</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="row">
+                <div class="col-md-6">
+                  <label class="form-label">Material quality</label>
+                  <select id="ce-quality" class="form-select">
+                    <option value="low">Low (economy)</option>
+                    <option value="medium" selected>Medium (standard)</option>
+                    <option value="high">High (premium)</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label d-block">Extras</label>
+                  <div>
+                    <input id="ce-furniture" type="checkbox" style="display:none"><label for="ce-furniture" class="pill">Custom furniture (per sqm)</label>
+                    <input id="ce-lighting" type="checkbox" style="display:none"><label for="ce-lighting" class="pill">Premium lighting (per room)</label>
+                    <input id="ce-flooring" type="checkbox" style="display:none"><label for="ce-flooring" class="pill">Upgrade flooring (per sqm)</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-right">
+              <button id="ce-calc" class="btn btn-success">Calculate Estimate</button>
+            </div>
+          </div>
+
+          <!-- RESULTS -->
+          <aside class="col-lg-5">
+            <div class="bg-light">
+              <strong>Estimate Summary</strong>
+              <div id="ce-area-summary" class="small text-muted" style="margin-bottom:12px">Area: — sqm</div>
+
+              <div class="d-flex justify-content-between border-bottom py-2">
+                <div class="text-muted small">Base cost (style × area)</div>
+                <div id="ce-base" class="fw-semibold">₹0</div>
+              </div>
+              <div class="d-flex justify-content-between border-bottom py-2">
+                <div class="text-muted small">Material multiplier</div>
+                <div id="ce-mult" class="fw-semibold small">x1.00</div>
+              </div>
+              <div class="d-flex justify-content-between border-bottom py-2">
+                <div class="text-muted small">Extras</div>
+                <div id="ce-extras" class="fw-semibold">₹0</div>
+              </div>
+
+              <div class="d-flex justify-content-between pt-3">
+                <div class="fw-bold">Total</div>
+                <div id="ce-total" class="fw-bold fs-5 text-success">₹0</div>
+              </div>
+
+              <div id="ce-units" class="small text-muted" style="margin-top:14px"></div>
+
+              <div class="d-flex justify-content-between align-items-center" style="margin-top:12px">
+                <div class="small text-muted">Download or print estimate</div>
+                <div>
+                  <button id="ce-download" class="btn btn-default btn-sm">Download CSV</button>
+                  <button id="ce-print" class="btn btn-success btn-sm">Print</button>
+                </div>
+              </div>
+
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="card-footer text-muted small text-end">Prices are estimates. Final cost depends on site inspection, shipping, taxes, and custom work.</div>
+    </div>
+  </div>
+  </section>
+
+  <!-- Footer (same as index) -->
+  <footer id="footer">
+  <div class="container text-center">
+      <div class="row">
+          <div class="col-md-6">
+              <h4>Contact Us</h4>
+              <p><strong>Design Dwell</strong></p>
+              <p>500033, Jubilee Hills, Hyderabad, Telangana, India</p>
+              <p>Email: info@designdwell.com</p>
+              <p>Phone: +91 9849274085</p>
+          </div>
+          <div class="col-md-6">
+              <h4>Follow Us</h4>
+              <ul class="social-icons">
+                  <li><a href="https://www.facebook.com/share/16UoKJTqnf/?mibextid=wwXIfr" target="_blank"><i class="fa fa-facebook"></i></a></li>
+                  <li><a href="https://x.com/syedrafey86?s=11" target="_blank"><i class="fa fa-twitter"></i></a></li>
+                  <li><a href="https://www.instagram.com/syedrafey82?igsh=ZHY0dTVtOGtuOWZl&utm_source=qr" target="_blank"><i class="fa fa-instagram"></i></a></li>
+                  <li><a href="https://www.linkedin.com/in/syed-abdul-rafey-776866352?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank"><i class="fa fa-linkedin"></i></a></li>
+              </ul>
+          </div>
+      </div>
+      <hr>
+      <p class="copyright">© 2025 Design Dwell. All Rights Reserved.</p>
+  </div>
+</footer>
+<style>
+  .social-icons {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+  }
+
+  .social-icons li {
+      display: inline-block;
+  }
+
+  .social-icons li a {
+      color: #fff;
+      font-size: 20px;
+      transition: 0.3s;
+      padding: 10px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+
+  .social-icons li a:hover {
+      color: #f39c12;
+      background-color: rgba(255, 255, 255, 0.2);
+      text-decoration: none;
+  }
+</style>
+
+  <script type="text/javascript" src="js/jquery.1.11.1.js"></script>
+  <script type="text/javascript" src="js/bootstrap.js"></script>
+  <script type="text/javascript" src="js/SmoothScroll.js"></script>
+  <script type="text/javascript" src="js/nivo-lightbox.js"></script>
+  <script type="text/javascript" src="js/jquery.isotope.js"></script>
+  <script type="text/javascript" src="js/jqBootstrapValidation.js"></script>
+  <script type="text/javascript" src="js/contact_me.js"></script>
+  <script type="text/javascript" src="js/main.js"></script>
+</html>
+
+  <!-- Site scripts (same as index) -->
+  <script type="text/javascript" src="js/jquery.1.11.1.js"></script>
+  <script type="text/javascript" src="js/bootstrap.js"></script>
+  <script type="text/javascript" src="js/SmoothScroll.js"></script>
+  <script type="text/javascript" src="js/nivo-lightbox.js"></script>
+  <script type="text/javascript" src="js/jquery.isotope.js"></script>
+  <script type="text/javascript" src="js/jqBootstrapValidation.js"></script>
+  <script type="text/javascript" src="js/contact_me.js"></script>
+  <script type="text/javascript" src="js/main.js"></script>
+
+  <!-- Estimator JS (calculation, CSV, print) -->
+  <script>
+    (function(){
+      // Pricing model
+      const PRICES = {
+        basePerSqm: { minimal:25, modern:40, classic:60, luxury:120 },
+        qualityMultiplier: { low:0.8, medium:1.0, high:1.4 },
+        extras: { furniture_per_sqm:50, lighting_per_room:150, flooring_per_sqm:30 },
+        currencySymbol: '₹'
+      };
+
+      // scoped DOM queries
+      const root = document.getElementById('cost-estimator');
+      function qs(id){ return root ? root.querySelector(id) : document.querySelector(id); }
+
+      const lengthIn = qs('#ce-length');
+      const widthIn  = qs('#ce-width');
+      const areaIn   = qs('#ce-area');
+      const roomsIn  = qs('#ce-rooms');
+      const styleSel = qs('#ce-style');
+      const qualitySel = qs('#ce-quality');
+      const extraFurniture = qs('#ce-furniture');
+      const extraLighting  = qs('#ce-lighting');
+      const extraFlooring  = qs('#ce-flooring');
+      const calcBtn  = qs('#ce-calc');
+
+      const baseCostEl = qs('#ce-base');
+      const multiplierText = qs('#ce-mult');
+      const extrasCostEl = qs('#ce-extras');
+      const totalCostEl = qs('#ce-total');
+      const unitsUsedEl = qs('#ce-units');
+      const summaryAreaEl = qs('#ce-area-summary');
+      const currencyEl = qs('#ce-currency');
+
+      if (currencyEl) currencyEl.textContent = PRICES.currencySymbol === '$' ? 'USD' : PRICES.currencySymbol;
+
+      function fmt(n){ return PRICES.currencySymbol + Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+      function calculateEstimate(){
+        let areaValue = Number(areaIn ? areaIn.value : 0 || 0);
+        const l = Number(lengthIn ? lengthIn.value : 0 || 0);
+        const w = Number(widthIn ? widthIn.value : 0 || 0);
+        if (!(areaValue > 0) && (l > 0 && w > 0)) areaValue = l * w;
+        areaValue = Math.max(0, areaValue);
+
+        const rooms = Math.max(1, Math.floor(Number(roomsIn ? roomsIn.value : 1 || 1)));
+        const style = styleSel ? styleSel.value : 'modern';
+        const basePerSqm = PRICES.basePerSqm[style] || PRICES.basePerSqm.modern;
+        const quality = qualitySel ? qualitySel.value : 'medium';
+        const multiplier = PRICES.qualityMultiplier[quality] || 1.0;
+        const baseCost = basePerSqm * areaValue;
+
+        let materialSensitive = 0;
+        let extrasCost = 0;
+        if (extraFurniture && extraFurniture.checked) { materialSensitive += PRICES.extras.furniture_per_sqm * areaValue; extrasCost += PRICES.extras.furniture_per_sqm * areaValue; }
+        if (extraFlooring && extraFlooring.checked)  { materialSensitive += PRICES.extras.flooring_per_sqm * areaValue; extrasCost += PRICES.extras.flooring_per_sqm * areaValue; }
+        const lightingCost = (extraLighting && extraLighting.checked) ? PRICES.extras.lighting_per_room * rooms : 0;
+        extrasCost += lightingCost;
+
+        const totalBeforeLighting = (baseCost + materialSensitive) * multiplier;
+        const total = totalBeforeLighting + lightingCost;
+
+        // update UI
+        if (summaryAreaEl) summaryAreaEl.textContent = `Area: ${areaValue.toFixed(2)} sqm • Rooms: ${rooms}`;
+        if (baseCostEl) baseCostEl.textContent = fmt(baseCost);
+        if (multiplierText) multiplierText.textContent = 'x' + multiplier.toFixed(2);
+        if (extrasCostEl) extrasCostEl.textContent = fmt(materialSensitive + lightingCost);
+        if (totalCostEl) totalCostEl.textContent = fmt(total);
+
+        if (unitsUsedEl) unitsUsedEl.innerHTML = 'Base price: ' + fmt(basePerSqm) + '/sqm • Furniture: ' + fmt(PRICES.extras.furniture_per_sqm) + '/sqm • Flooring: ' + fmt(PRICES.extras.flooring_per_sqm) + '/sqm • Lighting: ' + fmt(PRICES.extras.lighting_per_room) + '/room';
+
+        return { area: areaValue, rooms, style, basePerSqm, quality, multiplier, baseCost, materialSensitive, lightingCost, extrasCost, total };
+      }
+
+      // events
+      // ----- send results to backend (POST save_estimate.php) -----
+function sendToBackend(result) {
+  // build readable extras list
+  const extrasList = [];
+  if (extraFurniture && extraFurniture.checked) extrasList.push('furniture');
+  if (extraFlooring && extraFlooring.checked)  extrasList.push('flooring');
+  if (extraLighting && extraLighting.checked)  extrasList.push('lighting');
+
+  const formData = new FormData();
+  formData.append("area", result.area);
+  formData.append("rooms", result.rooms);
+  formData.append("style", result.style);
+  formData.append("quality", result.quality);
+  formData.append("extras", JSON.stringify({ list: extrasList, cost: result.extrasCost }));
+  formData.append("total", result.total);
+
+  // disable button while saving
+  if (calcBtn) calcBtn.disabled = true;
+
+  fetch("save_estimate.php", {
+      method: "POST",
+      body: formData,
+      credentials: "same-origin"
+  })
+  .then(r => r.json())
+  .then(res => {
+      console.log("save_estimate response:", res);
+      // brief visual feedback
+      if (calcBtn) {
+        const old = calcBtn.innerHTML;
+        calcBtn.innerHTML = (res && res.status === 'success') ? 'Saved' : 'Save failed';
+        setTimeout(()=> calcBtn.innerHTML = old, 1200);
+      }
+      // optionally show a friendly message (commented out)
+      // alert(res.message || 'Saved');
+  })
+  .catch(err => {
+      console.error("Error saving estimate:", err);
+      if (calcBtn) {
+        const old = calcBtn.innerHTML;
+        calcBtn.innerHTML = 'Error';
+        setTimeout(()=> calcBtn.innerHTML = old, 1200);
+      }
+  })
+  .finally(() => {
+      if (calcBtn) calcBtn.disabled = false;
+  });
+}
+
+// ----- events (calculate + save) -----
+if (calcBtn) {
+  calcBtn.addEventListener('click', () => {
+    const result = calculateEstimate();
+    // UX tweak: show quick "Updated" state
+    const orig = calcBtn.innerHTML;
+    calcBtn.innerHTML = 'Updated';
+    setTimeout(()=> calcBtn.innerHTML = orig, 800);
+
+    // send to backend
+    sendToBackend(result);
+  });
+}
+
+
+      [lengthIn, widthIn, areaIn, roomsIn].forEach(el => { if (el) el.addEventListener('keydown', e => { if (e.key === 'Enter') calculateEstimate(); }); });
+
+      // CSV download
+      const downloadBtn = qs('#ce-download');
+      downloadBtn && downloadBtn.addEventListener('click', ()=> {
+        const d = calculateEstimate();
+        const rows = [
+          ['Item','Value'],
+          ['Area (sqm)', d.area.toFixed(2)],
+          ['Rooms', d.rooms],
+          ['Style', d.style],
+          ['Base ₹/sqm', d.basePerSqm.toFixed(2)],
+          ['Material multiplier', d.multiplier.toFixed(2)],
+          ['Base cost', d.baseCost.toFixed(2)],
+          ['Material-sensitive extras', d.materialSensitive.toFixed(2)],
+          ['Lighting cost', d.lightingCost.toFixed(2)],
+          ['Total', d.total.toFixed(2)]
+        ];
+        const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'design-estimate.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      });
+
+      // Print
+      const printBtn = qs('#ce-print');
+      printBtn && printBtn.addEventListener('click', ()=> {
+        const d = calculateEstimate();
+        const html = `<html><head><title>Estimate</title><meta name="viewport" content="width=device-width,initial-scale=1" /><style>body{font-family:Arial,Helvetica,sans-serif;padding:20px;color:#222}h1{color:#2b7a56}</style></head><body><h1>Design Estimate</h1><p>Area: ${d.area.toFixed(2)} sqm • Rooms: ${d.rooms}</p><table cellpadding="6" cellspacing="0"><tr><td>Style</td><td>${d.style}</td></tr><tr><td>Base ₹/sqm</td><td>${d.basePerSqm.toFixed(2)}</td></tr><tr><td>Material multiplier</td><td>${d.multiplier.toFixed(2)}</td></tr><tr><td>Base cost</td><td>${d.baseCost.toFixed(2)}</td></tr><tr><td>Material-sensitive extras</td><td>${d.materialSensitive.toFixed(2)}</td></tr><tr><td>Lighting cost</td><td>${d.lightingCost.toFixed(2)}</td></tr><tr><td><strong>Total</strong></td><td><strong>${d.total.toFixed(2)}</strong></td></tr></table><p style="font-size:12px;color:#666">Prices are estimates. Final cost may vary based on site conditions, shipping, taxes, and custom work.</p></body></html>`;
+        const w = window.open('','_blank'); w.document.write(html); w.document.close(); w.focus(); w.print();
+      });
+
+      // create pills from selects (visual)
+      function makePills(selectId) {
+        const sel = qs(selectId);
+        if (!sel) return;
+        sel.style.display = 'none';
+        const wrap = document.createElement('div');
+        Array.from(sel.options).forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-pill' + (sel.value===opt.value ? ' active' : '');
+          btn.textContent = opt.textContent;
+          btn.dataset.value = opt.value;
+          btn.addEventListener('click', ()=> {
+            wrap.querySelectorAll('.option-pill').forEach(b=>b.classList.remove('active'));
+            btn.classList.add('active');
+            sel.value = btn.dataset.value;
+            sel.dispatchEvent(new Event('change',{bubbles:true}));
+            // auto recalc
+            calcBtn && calcBtn.click();
+          });
+          wrap.appendChild(btn);
+        });
+        sel.parentNode.insertBefore(wrap, sel);
+      }
+      makePills('#ce-style');
+      makePills('#ce-quality');
+
+      // convert extras labels into pill toggles (labels already exist in markup)
+      ['#ce-furniture','#ce-lighting','#ce-flooring'].forEach(id => {
+        const inp = qs(id);
+        if (!inp) return;
+        const lab = root.querySelector('label[for="'+inp.id+'"]');
+        if (lab) lab.classList.add('pill');
+        // sync state
+        function sync(){ lab.classList.toggle('active', inp.checked); }
+        inp.addEventListener('change', ()=> { sync(); calcBtn && calcBtn.click(); });
+        sync();
+      });
+
+      // initial calc
+      calculateEstimate();
+
+    })();
+  </script>
+
+  <!-- Estimator pill-group wrapper helper -->
+  <script>
+  (function(){
+    const root = document.getElementById('cost-estimator');
+    if (!root) return;
+
+    // Wrap any created option-pill siblings into .pill-group for layout control
+    ['#ce-style','#ce-quality'].forEach(selId => {
+      const sel = root.querySelector(selId);
+      if (!sel) return;
+      const maybeWrap = sel.previousElementSibling;
+      if (maybeWrap && maybeWrap.querySelector && maybeWrap.querySelector('.option-pill')) {
+        maybeWrap.classList.add('pill-group');
+        if (selId === '#ce-style') maybeWrap.classList.add('pill-column');
+      }
+    });
+
+    // Convert extras labels into tidy pill-group (existing labels are siblings)
+    const extras = ['ce-furniture','ce-lighting','ce-flooring'];
+    const extrasLabels = extras.map(id => root.querySelector('label[for="'+id+'"]')).filter(Boolean);
+    if (extrasLabels.length) {
+      const container = document.createElement('div');
+      container.className = 'pill-group pill-column';
+      const firstLabel = extrasLabels[0];
+      firstLabel.parentNode.insertBefore(container, firstLabel);
+      extrasLabels.forEach(lb => { container.appendChild(lb); });
+    }
+
+    // For the material quality select, ensure its pill-group is columnar
+    const qsel = root.querySelector('#ce-quality');
+    if (qsel && qsel.previousElementSibling) qsel.previousElementSibling.classList.add('pill-column');
+
+    // Move calculate button into a calc-area wrapper if not present
+    const calcBtn = root.querySelector('#ce-calc');
+    if (calcBtn) {
+      let calcArea = root.querySelector('.calc-area');
+      if (!calcArea) {
+        calcArea = document.createElement('div');
+        calcArea.className = 'calc-area';
+        const leftCol = root.querySelector('.col-lg-7');
+        if (leftCol) {
+          leftCol.appendChild(calcArea);
+        }
+      }
+      calcArea.appendChild(calcBtn);
+    }
+  })();
+  </script>
+
+</body>
+</html>

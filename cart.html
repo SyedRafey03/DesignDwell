@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Design Dwell — Shop & Cart</title>
+
+  <!-- Favicons -->
+  <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+
+  <!-- Bootstrap & fonts -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+  <link rel="stylesheet" href="fonts/font-awesome/css/font-awesome.css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+  <!-- Site styles (if you have a main stylesheet keep it) -->
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+
+  <!-- Header CSS override to match the first page header -->
+  <style>
+    /* =========================
+       Header / Navbar override
+       Make this cart page header match first page (black bar + yellow active)
+       Inserted here to ensure it overrides earlier rules
+       ========================= */
+
+    /* Ensure navbar is fixed, full-width black stripe */
+    #menu.navbar.navbar-default.navbar-fixed-top {
+      background-color: #000 !important;
+      border: none !important;
+      box-shadow: none !important;
+      -webkit-box-shadow: none !important;
+      -moz-box-shadow: none !important;
+      min-height: 64px;
+    }
+
+    /* Keep the container inside navbar aligned same as original */
+    #menu .container {
+      padding-left: 60px;
+      padding-right: 60px;
+      max-width: 1200px;
+    }
+
+    /* Brand styling (left) */
+    #menu .navbar-brand {
+      color: #ffffff !important;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 18px 0;
+      display: inline-block;
+    }
+
+    /* Large clickable area for brand, remove default focus outline changes */
+    #menu .navbar-brand:focus { outline: none; text-decoration: none; }
+
+    /* Nav list on right: spacing and typography */
+    #menu .navbar-nav {
+      margin: 0;
+      float: right;
+      display: flex;
+      align-items: center;
+      height: 64px;
+    }
+
+    /* Nav items layout */
+    #menu .navbar-nav > li {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 26px;
+    }
+
+    /* Links: white by default */
+    #menu .navbar-nav > li > a {
+      color: #ffffff !important;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+
+    /* Hover: slight opacity change for clarity */
+    #menu .navbar-nav > li > a:hover,
+    #menu .navbar-nav > li > a:focus {
+      color: #ffffff !important;
+      opacity: 0.9;
+      text-decoration: none;
+    }
+
+    /* Active / highlighted menu item — yellow as in first image */
+    #menu .navbar-nav > li > a.active,
+    #menu .navbar-nav > li.active > a,
+    #menu .navbar-nav > li > a[aria-current="page"] {
+      color: #f1c40f !important;  /* yellow */
+      text-decoration: none;
+    }
+
+    /* If your site uses .on class when scrolled, keep header black there too */
+    #menu.navbar-default.on {
+      background-color: #000 !important;
+      transition: background-color .2s ease;
+    }
+
+    /* Navbar toggle (mobile) — make icon bars white */
+    #menu .navbar-toggle .icon-bar {
+      background-color: #ffffff !important;
+    }
+
+    /* Toggler border color */
+    #menu .navbar-toggle {
+      border-color: rgba(255,255,255,0.08) !important;
+    }
+
+    /* Dropdown menu links (mobile expanded menu) */
+    #menu .navbar-collapse .navbar-nav .open .dropdown-menu,
+    #menu .navbar-collapse .navbar-nav .dropdown-menu {
+      background-color: #000 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Dropdown menu items */
+    #menu .navbar-collapse .navbar-nav .dropdown-menu > li > a {
+      color: #fff !important;
+      padding: 10px 20px;
+    }
+
+    /* Active item inside dropdown */
+    #menu .navbar-collapse .navbar-nav .dropdown-menu > li.active > a {
+      color: #f1c40f !important;
+    }
+
+    /* Remove thin top border line under navbar (if any from bootstrap) */
+    .navbar-default { border-bottom: 0 !important; }
+
+    /* Make sure page content starts below fixed navbar */
+    body { padding-top: 70px !important; } /* match navbar height */
+
+    /* Accessibility: focus outlines visible but subtle */
+    #menu .navbar-nav > li > a:focus {
+      outline: 2px solid rgba(241,196,15,0.15);
+      outline-offset: 2px;
+    }
+
+    /* Small screens: adjust padding & brand weight */
+    @media (max-width: 767px) {
+      #menu .container { padding-left: 18px; padding-right: 18px; }
+      #menu .navbar-brand { font-size: 18px; padding: 14px 0; }
+      #menu .navbar-nav > li > a { padding-top: 12px; padding-bottom: 12px; font-size: 14px; }
+      body { padding-top: 62px !important; } /* ensure content not hidden under header */
+    }
+
+    /* Extra: ensure header black bar extends edge-to-edge on older layouts */
+    .header, #header, nav#menu { width: 100%; left: 0; right: 0; }
+
+    /* Force top background to black where present */
+    #menu.navbar-default, .navbar-default { background-image: none !important; }
+    .nav > li > a, .nav li a { color: #fff !important; }
+
+    /* final safety: remove any transparency tools that may have been applied */
+    #menu.navbar-default, #menu.navbar-default .container {
+      background: #000 !important;
+      background-color: #000 !important;
+    }
+  </style>
+
+  <!-- High-end page styles (cart page) -->
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card-bg: #ffffff;
+      --muted:#6b7280;
+      --accentA:#0ea5a4;
+      --accentB:#06b6d4;
+      --danger:#ef4444;
+      --glass: rgba(255,255,255,0.95);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      background: linear-gradient(180deg,#f3f6fa 0%, var(--bg) 100%);
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#0f172a;
+      margin:0;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:60px;
+    }
+    .wrap{ max-width: var(--maxw); margin: 28px auto; padding: 20px; }
+    /* header-cart & product & cart styles copied from previous cart.html */
+    .brand{ display:flex; gap:12px; align-items:center; }
+    .brand h1{ margin:0; font-size:20px; letter-spacing:1px; text-transform:uppercase; color:#0b1220; }
+    .brand small{ display:block; font-weight:600; color:var(--accentB); font-size:12px; margin-top:2px; }
+    .header-cart { display:flex; align-items:center; gap:12px; background: var(--glass); padding:10px 14px; border-radius:999px; box-shadow: 0 8px 30px rgba(2,6,23,0.08); border: 1px solid rgba(15,23,42,0.04); backdrop-filter: blur(4px); }
+    .header-cart a { color:#0f172a; font-weight:700; text-decoration:none; display:flex; gap:10px; align-items:center;}
+    .header-cart .count { background: var(--danger); color:#fff; padding:6px 10px; border-radius:999px; font-weight:800; font-size:13px; display:inline-block; min-width:34px; text-align:center; }
+    .products-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; margin-top:12px; margin-bottom: 28px; }
+    .design-card { display:flex; flex-direction:column; border-radius:14px; overflow:hidden; background: linear-gradient(180deg, rgba(255,255,255,0.98), #fbfbfb); box-shadow: 0 10px 30px rgba(22,28,36,0.06); transition: transform .28s ease, box-shadow .28s ease; min-height: 380px; }
+    .design-card:hover{ transform: translateY(-8px); box-shadow: 0 22px 50px rgba(22,28,36,0.12); }
+    .design-media{ position:relative; height:180px; overflow:hidden; background:linear-gradient(120deg,#e6eef0,#eef6f7); display:flex; align-items:center; justify-content:center; }
+    .design-media .badge{ position:absolute; left:14px; top:14px; background: linear-gradient(90deg,#f39c12,#f1c40f); color:#111; padding:6px 10px; border-radius:999px;font-weight:700;font-size:12px; box-shadow: 0 6px 18px rgba(241,196,15,0.12); }
+    .design-body{ padding:16px 18px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .design-title{ margin:0; font-size:18px; font-weight:800; color:#071132; }
+    .design-meta{ color:var(--muted); font-size:13px; margin-top:4px; }
+    .design-desc{ color:#3b4451; font-size:14px; margin-top:8px; flex:1; }
+    .design-foot{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; }
+    .price { font-weight:900; font-size:16px; color:#061226; letter-spacing:0.2px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:10px; padding:10px 14px; font-weight:700; cursor:pointer; border:none; transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease; }
+    .btn:active{ transform:translateY(1px); }
+    .btn-outline{ background:transparent; border:1px solid #e6e9ef; color:#283044; }
+    .btn-primary{ background: linear-gradient(90deg,var(--accentA),var(--accentB)); color:#fff; box-shadow: 0 8px 20px rgba(6,182,212,0.15); }
+    #cart { margin-top:36px; padding:22px; border-radius:14px; background: linear-gradient(180deg,#ffffff,#fbfdff); box-shadow: 0 12px 30px rgba(9,18,35,0.05); border: 1px solid rgba(15,23,42,0.04); }
+    .cart-inner{ display:grid; grid-template-columns: 1fr 340px; gap:18px; align-items:start; }
+    .cart-list{ min-height:120px; }
+    .cart-item{ display:flex; gap:14px; align-items:center; padding:12px; border-radius:12px; background:#fff; border:1px solid #eef2f7; margin-bottom:12px; }
+    .cart-thumb{ width:110px; height:72px; border-radius:8px; overflow:hidden; flex-shrink:0; background:#f6f9fb; display:flex; align-items:center; justify-content:center}
+    .qty-controls{ display:flex; align-items:center; gap:6px; }
+    .qty-controls button { padding:6px 10px; border-radius:8px; border:1px solid #e6e9ef; background:transparent; cursor:pointer; font-weight:700; min-width:36px; }
+    .cart-summary{ background:#fff; padding:14px; border-radius:12px; border:1px solid #eef2f7; }
+    .summary-row{ display:flex; justify-content:space-between; align-items:center; padding:8px 0; font-weight:700; }
+    .summary-total{ font-size:20px; font-weight:900; color:#071132; }
+    .cart-empty{ padding:40px; border-radius:12px; background:#fff; text-align:center; border:1px dashed #e6eef3; }
+    @media (max-width: 980px){ .products-grid{ grid-template-columns: repeat(2,1fr); } .cart-inner{ grid-template-columns: 1fr; } }
+    @media (max-width:640px){ .products-grid{ grid-template-columns: 1fr; } header.site-header{ flex-direction:column; align-items:flex-start; gap:12px; } }
+  </style>
+</head>
+<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
+
+  <!-- Navigation (copied/adjusted from your first file so the cart page header matches) -->
+  <nav id="menu" class="navbar navbar-default navbar-fixed-top">
+    <div class="container">
+      <!-- Brand and toggle get grouped for better mobile display -->
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+          data-target="#bs-example-navbar-collapse-1"> <span class="sr-only">Toggle navigation</span>
+          <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+        <a class="navbar-brand page-scroll" href="#page-top">Design Dwell</a>
+      </div>
+
+      <!-- Collect the nav links, forms, and other content for toggling -->
+      <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="portfoilo.html">Projects</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li class="active"><a href="cart.html">Cart</a></li>
+          <li><a href="esitmator.html">Cost Estimator</a></li>
+        </ul>
+      </div>
+      <!-- /.navbar-collapse -->
+    </div>
+  </nav>
+
+  <!-- Top header area (brand + mini-cart) -->
+  <div class="wrap" role="main" style="padding-top:18px;">
+    <header class="site-header" role="banner" style="margin-top:6px;">
+      <div class="brand" style="display:flex;align-items:center;">
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect x="0" y="0" width="48" height="48" rx="8" fill="#0ea5a4"></rect>
+          <text x="50%" y="55%" text-anchor="middle" fill="#fff" font-weight="800" font-size="20" font-family="sans-serif">DD</text>
+        </svg>
+        <div style="margin-left:10px;">
+          <h1 style="margin:0;font-size:20px;letter-spacing:1px;text-transform:uppercase;color:#0b1220">Design Dwell</h1>
+        </div>
+      </div>
+
+      <div style="flex:1"></div>
+
+      <div class="header-cart" role="navigation" aria-label="Mini cart" style="margin-left:auto;">
+        <a id="gotoCart" href="#cart" title="Go to cart">Cart</a>
+        <span id="headerCartCount" class="count" aria-live="polite">0</span>
+      </div>
+    </header>
+
+    <!-- Products listing -->
+    <section aria-labelledby="productsTitle" style="margin-top:18px;">
+      <h2 id="productsTitle" style="margin:0 0 12px 0; font-size:20px">Our Designs — Services</h2>
+      <p style="color:var(--muted); margin:0 0 18px 0">Residential, Office, Commercial — pick a premium design and add to cart.</p>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Product 1 -->
+        <article class="design-card" data-id="residential-001" data-name="Modern Residential Suite" data-price="129999" data-image="">
+          <div class="design-media" aria-hidden="true">
+            <div class="badge">Residential</div>
+            <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Residential design image">
+              <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#eef6f7"/><stop offset="1" stop-color="#d7f0f1"/></linearGradient></defs>
+              <rect width="100%" height="100%" fill="url(#g1)"/>
+              <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#0b1220" font-weight="700" font-size="28">Modern Residential</text>
+            </svg>
+          </div>
+          <div class="design-body">
+            <h3 class="design-title">Modern Residential Suite</h3>
+            <div class="design-meta">Residential • Interior design package</div>
+            <p class="design-desc">A tailor-made residential package with contemporary finishes, lighting plan, and furniture layout. Full documentation included.</p>
+            <div class="design-foot">
+              <div class="price">₹1,29,999</div>
+              <div>
+                <button class="btn btn-outline view-btn" type="button" aria-label="View Modern Residential">View</button>
+                <button class="btn btn-primary add-to-cart" type="button" aria-label="Add Modern Residential to cart">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="design-card" data-id="office-002" data-name="Contemporary Office Design" data-price="199999" data-image="">
+          <div class="design-media" aria-hidden="true">
+            <div class="badge">Office</div>
+            <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Office design image">
+              <defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#f3f7fb"/><stop offset="1" stop-color="#e6f2f6"/></linearGradient></defs>
+              <rect width="100%" height="100%" fill="url(#g2)"/>
+              <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#0b1220" font-weight="700" font-size="28">Contemporary Office</text>
+            </svg>
+          </div>
+          <div class="design-body">
+            <h3 class="design-title">Contemporary Office Design</h3>
+            <div class="design-meta">Office • Workplace experience</div>
+            <p class="design-desc">Design-led office solutions — space planning, acoustics, breakout zones, and ergonomic furniture selections for modern teams.</p>
+            <div class="design-foot">
+              <div class="price">₹1,99,999</div>
+              <div>
+                <button class="btn btn-outline view-btn" type="button" aria-label="View Contemporary Office">View</button>
+                <button class="btn btn-primary add-to-cart" type="button" aria-label="Add Contemporary Office to cart">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="design-card" data-id="commercial-003" data-name="Commercial Retail Space" data-price="299999" data-image="">
+          <div class="design-media" aria-hidden="true">
+            <div class="badge">Commercial</div>
+            <svg viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Commercial design image">
+              <defs><linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#fff4e6"/><stop offset="1" stop-color="#fff1df"/></linearGradient></defs>
+              <rect width="100%" height="100%" fill="url(#g3)"/>
+              <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#0b1220" font-weight="700" font-size="28">Commercial Retail</text>
+            </svg>
+          </div>
+          <div class="design-body">
+            <h3 class="design-title">Commercial Retail Space</h3>
+            <div class="design-meta">Commercial • Retail & hospitality</div>
+            <p class="design-desc">High-impact retail and hospitality interiors — brand-driven layouts, lighting, and finishes to elevate customer experience.</p>
+            <div class="design-foot">
+              <div class="price">₹2,99,999</div>
+              <div>
+                <button class="btn btn-outline view-btn" type="button" aria-label="View Commercial Retail">View</button>
+                <button class="btn btn-primary add-to-cart" type="button" aria-label="Add Commercial Retail to cart">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section id="cart" aria-labelledby="cartTitle">
+      <h2 id="cartTitle" style="margin:0 0 12px 0; font-size:20px">Your Cart</h2>
+      <p style="color:var(--muted); margin:0 0 16px 0">Review your selected designs. You can change quantities, remove items, clear cart or proceed to checkout.</p>
+
+      <div class="cart-inner" id="cartInner">
+        <div class="cart-list" id="cartList" aria-live="polite"></div>
+
+        <aside class="cart-summary" aria-labelledby="summaryTitle" style="height:fit-content;">
+          <h3 id="summaryTitle" style="margin:0 0 10px 0; font-size:16px">Order Summary</h3>
+          <div id="summaryContent">
+            <div class="cart-empty">
+              <h4 style="margin:0 0 8px 0">Your cart is empty</h4>
+              <p style="color:var(--muted); margin:0 0 12px 0">Add a design from above to start building your project.</p>
+              <a class="btn btn-primary" href="#productsGrid" id="startBrowsing">Start browsing</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- JS dependencies -->
+  <script type="text/javascript" src="js/jquery.1.11.1.js"></script>
+  <script type="text/javascript" src="js/bootstrap.js"></script>
+
+  <!-- Cart engine + checkout (consolidated, corrected, and debug-friendly) -->
+  <script>
+    (function(){
+      'use strict';
+
+      // ---------------------
+      // Configuration
+      // ---------------------
+      const CART_KEY = 'designCart_v1';
+      // When page served via file:// use this fallback absolute backend address:
+      const FALLBACK_BACKEND_HOST = '127.0.0.1';
+      const FALLBACK_BACKEND_PORT = 5000; // change if your backend listens on a different port
+      const BACKEND_PATH = '/save_order.php'; // change if your endpoint path differs
+
+      // ---------------------
+      // Utility functions
+      // ---------------------
+      function getCart() {
+        try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+        catch(e) { return []; }
+      }
+      function saveCart(cart) {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        renderMiniCart();
+        renderCartSection();
+      }
+      function formatPrice(n){ return '₹' + Number(n).toLocaleString('en-IN'); }
+      function escapeHtml(str){ return String(str).replace(/[&<>'"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+      function addItem(item){
+        const cart = getCart();
+        const idx = cart.findIndex(x=>x.id === item.id);
+        if(idx > -1) cart[idx].qty = (cart[idx].qty || 1) + (item.qty || 1);
+        else cart.push(Object.assign({qty:1}, item));
+        saveCart(cart);
+      }
+      function setQty(index, qty){
+        const cart = getCart();
+        if(cart[index]) { cart[index].qty = Math.max(1, qty); saveCart(cart); }
+      }
+      function removeItem(index){
+        const cart = getCart();
+        if(cart[index]) { cart.splice(index,1); saveCart(cart); }
+      }
+      function clearCart(){
+        localStorage.removeItem(CART_KEY);
+        renderMiniCart();
+        renderCartSection();
+      }
+
+      // ---------------------
+      // Rendering
+      // ---------------------
+      function renderMiniCart(){
+        const countEl = document.getElementById('headerCartCount');
+        const cart = getCart();
+        const totalCount = cart.reduce((s,i)=>s + (i.qty||0), 0);
+        if(countEl) countEl.textContent = totalCount;
+      }
+
+      function makeInlineSVGThumb(title){
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 140'><defs><linearGradient id='bg' x1='0' x2='1'><stop offset='0' stop-color='#eef6f7'/><stop offset='1' stop-color='#d7f0f1'/></linearGradient></defs><rect width='100%' height='100%' fill='url(#bg)'/><text x='50%' y='50%' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-size='16' fill='#0b1220' font-weight='700'>${escapeHtml(title)}</text></svg>`;
+        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+      }
+
+      function renderCartSection(){
+        const cartList = document.getElementById('cartList');
+        const summaryContent = document.getElementById('summaryContent');
+        const cart = getCart();
+        if(!cartList || !summaryContent) return;
+
+        cartList.innerHTML = '';
+        summaryContent.innerHTML = '';
+
+        if(!cart.length){
+          cartList.innerHTML = `<div class="cart-empty" role="status"><h4 style="margin:0 0 8px 0">Your cart is empty</h4><p style="color:var(--muted); margin:0 0 12px 0">Add a design from above to start building your project.</p><a class="btn btn-primary" href="#productsGrid" id="startBrowseMobile">Start browsing</a></div>`;
+          summaryContent.innerHTML = `<div style="padding:4px 0"><small style="color:var(--muted)">No items yet</small></div>`;
+          const sb = document.getElementById('startBrowseMobile');
+          if(sb) sb.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('productsGrid').scrollIntoView({behavior:'smooth'}); });
+          return;
+        }
+
+        cart.forEach((it, idx) => {
+          const thumb = (it.img && it.img.length) ? it.img : makeInlineSVGThumb(it.name || it.id);
+          const subtotal = (it.price||0) * (it.qty||1);
+          const div = document.createElement('div');
+          div.className = 'cart-item';
+          div.innerHTML = `<div class="cart-thumb" aria-hidden="true"><img src="${thumb}" alt="${escapeHtml(it.name || it.id)}" style="width:110px;height:72px;object-fit:cover;border-radius:6px;"></div>
+            <div style="flex:1"><h4>${escapeHtml(it.name || it.id)}</h4><div class="meta">${escapeHtml(it.id)} • ${formatPrice(it.price || 0)} each</div></div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px">
+              <div class="qty-controls" aria-label="Quantity controls">
+                <button class="qminus" data-idx="${idx}" aria-label="Decrease quantity">−</button>
+                <input class="qty-input" data-idx="${idx}" type="number" min="1" value="${it.qty}" style="width:62px;padding:6px;border-radius:8px;border:1px solid #e6e9ef;text-align:center">
+                <button class="qplus" data-idx="${idx}" aria-label="Increase quantity">+</button>
+              </div>
+              <div style="font-weight:800; margin-top:6px">${formatPrice(subtotal)}</div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px; margin-left:10px"><button class="btn btn-outline remove" data-idx="${idx}" aria-label="Remove item">Remove</button></div>`;
+          cartList.appendChild(div);
+        });
+
+        const subtotal = cart.reduce((s,i)=>s + (i.price||0) * (i.qty||0), 0);
+        const taxes = Math.round(subtotal * 0.18);
+        const total = subtotal + taxes;
+        summaryContent.innerHTML = `<div style="padding:6px 0">
+          <div class="summary-row"><div>Subtotal</div><div>${formatPrice(subtotal)}</div></div>
+          <div class="summary-row"><div>Estimated taxes (18%)</div><div>${formatPrice(taxes)}</div></div>
+          <hr style="border:none;border-top:1px solid #eef2f7;margin:8px 0">
+          <div class="summary-row summary-total"><div>Total</div><div>${formatPrice(total)}</div></div>
+          <div style="margin-top:12px;display:flex;gap:10px"><button id="clearCartBtn" class="btn btn-outline">Clear Cart</button><button id="checkoutBtn" class="btn btn-primary">Proceed to Checkout</button></div>
+        </div>`;
+
+        // Attach listeners for qty/change/remove
+        cartList.querySelectorAll('.qplus').forEach(b => b.addEventListener('click', (e) => { const idx = Number(e.currentTarget.dataset.idx); changeQty(idx, +1); }));
+        cartList.querySelectorAll('.qminus').forEach(b => b.addEventListener('click', (e) => { const idx = Number(e.currentTarget.dataset.idx); changeQty(idx, -1); }));
+        cartList.querySelectorAll('.qty-input').forEach(inp => inp.addEventListener('change', (e) => { const idx = Number(e.currentTarget.dataset.idx); const v = Math.max(1, parseInt(e.currentTarget.value || 1)); setQty(idx, v); }));
+        cartList.querySelectorAll('.remove').forEach(b => b.addEventListener('click', (e) => { const idx = Number(e.currentTarget.dataset.idx); if(confirm('Remove this item?')) removeItem(idx); }));
+
+        const clearBtn = document.getElementById('clearCartBtn');
+        if(clearBtn) clearBtn.addEventListener('click', function(){ if(confirm('Clear cart?')) clearCart(); });
+
+        // The checkout button will be handled below (single consolidated handler)
+      }
+
+      function changeQty(idx, delta){ const cart = getCart(); if(!cart[idx]) return; cart[idx].qty = Math.max(1, (cart[idx].qty||1) + delta); saveCart(cart); }
+      function setQty(idx, qty){ const cart = getCart(); if(!cart[idx]) return; cart[idx].qty = qty; saveCart(cart); }
+
+      // ---------------------
+      // Product handlers (add/view)
+      // ---------------------
+      function attachProductHandlers(){
+        document.querySelectorAll('.view-btn').forEach(btn => {
+          btn.addEventListener('click', function(e){
+            const card = e.currentTarget.closest('.design-card');
+            if(!card) return;
+            card.scrollIntoView({behavior:'smooth', block:'center'});
+            try { card.animate([{transform:'scale(1.02)'},{transform:'scale(1)'}], {duration:360}); } catch(e) {}
+          });
+        });
+
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+          btn.addEventListener('click', function(e){
+            const card = e.currentTarget.closest('.design-card');
+            if(!card) return;
+            const id = card.dataset.id;
+            const name = card.dataset.name || card.querySelector('.design-title')?.textContent || 'Design';
+            const price = Number(card.dataset.price || 0);
+            const image = card.dataset.image || '';
+            addItem({ id, name, price, img: image, qty: 1 });
+            location.hash = '#cart';
+            setTimeout(() => {
+              const cartEl = document.getElementById('cart');
+              if(cartEl) cartEl.scrollIntoView({behavior:'smooth', block:'start'});
+              const el = document.getElementById('cart');
+              if(el) try { el.animate([{boxShadow:'0 12px 30px rgba(9,18,35,0.05)'},{boxShadow:'0 24px 60px rgba(9,18,35,0.08)'}], {duration:250, direction:'alternate', iterations:2}); } catch(e) {}
+            }, 80);
+          });
+        });
+      }
+
+      // ---------------------
+      // Checkout handler
+      // ---------------------
+      function buildCheckoutUrl(){
+        try {
+          if (location && location.protocol && location.protocol.startsWith('http')) {
+            // If the page is served over HTTP(S) use relative path so same host/port is used
+            // This assumes save_order.php is available at the same host/path.
+            return BACKEND_PATH.replace(/^\//,''); // 'save_order.php'
+          } else {
+            // fallback for file:// or other protocols
+            return 'http://' + FALLBACK_BACKEND_HOST + ':' + FALLBACK_BACKEND_PORT + BACKEND_PATH;
+          }
+        } catch(e) {
+          return 'http://' + FALLBACK_BACKEND_HOST + ':' + FALLBACK_BACKEND_PORT + BACKEND_PATH;
+        }
+      }
+
+      function attachCheckoutHandler(){
+        document.addEventListener('click', function(evt){
+          // delegate to detect clicks on #checkoutBtn which may be created dynamically
+          const target = evt.target;
+          if (!target) return;
+          if (target.id === 'checkoutBtn' || target.closest && target.closest('#checkoutBtn')) {
+            evt.preventDefault();
+            doCheckout();
+          }
+        });
+      }
+
+      function doCheckout(){
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        if(!checkoutBtn) { alert('Checkout button not present'); return; }
+
+        const cart = getCart();
+        if(!cart.length){ alert('Your cart is empty.'); return; }
+
+        const subtotal = cart.reduce((s,i)=>s + (i.price||0)*(i.qty||0), 0);
+        const taxes = Math.round(subtotal * 0.18);
+        const total = subtotal + taxes;
+
+        // minimal prompts for demo; replace with proper form in production
+        const customer_name = prompt('Enter your name (optional)') || '';
+        const customer_email = prompt('Enter your email (optional)') || '';
+
+        const payload = {
+          customer_name,
+          customer_email,
+          subtotal,
+          taxes,
+          total,
+          items: cart.map(it => ({ id: it.id, name: it.name, price: it.price, qty: it.qty, meta: it.meta || null }))
+        };
+
+        // UI feedback
+        checkoutBtn.disabled = true;
+        const originalText = checkoutBtn.textContent || 'Proceed to Checkout';
+        checkoutBtn.textContent = 'Processing...';
+
+        const url = buildCheckoutUrl();
+        console.info('Posting order to:', url);
+        console.debug('Order payload:', payload);
+
+        fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          cache: 'no-store',
+          mode: 'cors'
+        })
+        .then(async response => {
+          const status = response.status;
+          const text = await response.text();
+          console.log('Raw response (status ' + status + '):', text);
+          let body;
+          try { body = JSON.parse(text); } catch(e) { body = { raw: text }; }
+
+          if(status >= 200 && status < 300){
+            const ref = body.order_ref || body.ref || ('ORD-' + Date.now());
+            alert('Order received! Reference: ' + ref);
+            localStorage.removeItem(CART_KEY);
+            try { renderMiniCart(); } catch(e) {}
+            try { renderCartSection(); } catch(e) {}
+            // optional redirect:
+            // window.location.href = '/thankyou.html?ref=' + encodeURIComponent(ref);
+          } else {
+            const message = body.message || body.error || body.raw || 'Unknown server error';
+            alert('Save failed: ' + message);
+            console.error('Checkout failed', status, body);
+          }
+        })
+        .catch(err => {
+          console.error('Network error while saving order:', err);
+          alert('Network error while saving order. Check that your backend is running, correct host/port/path, and CORS headers are set if backend is on a different origin. See console for details.');
+        })
+        .finally(() => {
+          checkoutBtn.disabled = false;
+          checkoutBtn.textContent = originalText;
+        });
+      }
+
+      // ---------------------
+      // Mount
+      // ---------------------
+      function mount(){
+        renderMiniCart();
+        renderCartSection();
+        attachProductHandlers();
+        attachCheckoutHandler();
+
+        const gotoCart = document.getElementById('gotoCart');
+        if (gotoCart) gotoCart.addEventListener('click', function(e){ e.preventDefault(); const el = document.getElementById('cart'); if(el) el.scrollIntoView({behavior:'smooth'}); });
+
+        const startBrowsing = document.getElementById('startBrowsing');
+        if(startBrowsing) startBrowsing.addEventListener('click', function(e){ e.preventDefault(); document.getElementById('productsGrid').scrollIntoView({behavior:'smooth'}); });
+      }
+
+      if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+
+    })();
+  </script>
+
+</body>
+<footer id="footer">
+  <div class="container text-center">
+      <div class="row">
+          <div class="col-md-6">
+              <h4>Contact Us</h4>
+              <p><strong>Design Dwell</strong></p>
+              <p>500033, Jubilee Hills, Hyderabad, Telangana, India</p>
+              <p>Email: info@designdwell.com</p>
+              <p>Phone: +91 9849274085</p>
+          </div>
+          <div class="col-md-6">
+              <h4>Follow Us</h4>
+              <ul class="social-icons">
+                  <li><a href="https://www.facebook.com/share/16UoKJTqnf/?mibextid=wwXIfr" target="_blank"><i class="fa fa-facebook"></i></a></li>
+                  <li><a href="https://x.com/syedrafey86?s=11" target="_blank"><i class="fa fa-twitter"></i></a></li>
+                  <li><a href="https://www.instagram.com/syedrafey82?igsh=ZHY0dTVtOGtuOWZl&utm_source=qr" target="_blank"><i class="fa fa-instagram"></i></a></li>
+                  <li><a href="https://www.linkedin.com/in/syed-abdul-rafey-776866352?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank"><i class="fa fa-linkedin"></i></a></li>
+              </ul>
+          </div>
+      </div>
+      <hr>
+      <p class="copyright">© 2025 Design Dwell. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .social-icons {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+  }
+
+  .social-icons li {
+      display: inline-block;
+  }
+
+  .social-icons li a {
+      color: #fff;
+      font-size: 20px;
+      transition: 0.3s;
+      padding: 10px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+
+  .social-icons li a:hover {
+      color: #f39c12;
+      background-color: rgba(255, 255, 255, 0.2);
+      text-decoration: none;
+  }
+</style>
+
+  <script type="text/javascript" src="js/jquery.1.11.1.js"></script>
+  <script type="text/javascript" src="js/bootstrap.js"></script>
+  <script type="text/javascript" src="js/SmoothScroll.js"></script>
+  <script type="text/javascript" src="js/nivo-lightbox.js"></script>
+  <script type="text/javascript" src="js/jquery.isotope.js"></script>
+  <script type="text/javascript" src="js/jqBootstrapValidation.js"></script>
+  <script type="text/javascript" src="js/contact_me.js"></script>
+  <script type="text/javascript" src="js/main.js"></script>
+</html>

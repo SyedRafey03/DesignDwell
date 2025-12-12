@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Dwell</title>
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <!-- Favicons
+    ================================================== -->
+  <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="img/apple-touch-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="img/apple-touch-icon-114x114.png">
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+  <link rel="stylesheet" type="text/css" href="fonts/font-awesome/css/font-awesome.css">
+
+  <!-- Stylesheet
+    ================================================== -->
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <link rel="stylesheet" type="text/css" href="css/nivo-lightbox/nivo-lightbox.css">
+  <link rel="stylesheet" type="text/css" href="css/nivo-lightbox/default.css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+  <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+  <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+</head>
+
+<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
+  <!-- Navigation
+    ==========================================-->
+  <nav id="menu" class="navbar navbar-default navbar-fixed-top">
+    <div class="container">
+      <!-- Brand and toggle get grouped for better mobile display -->
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+          data-target="#bs-example-navbar-collapse-1"> <span class="sr-only">Toggle navigation</span> <span
+            class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+        <a class="navbar-brand page-scroll" href="#page-top">Design Dwell</a>
+      </div>
+
+      <!-- Collect the nav links, forms, and other content for toggling -->
+      <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="about.html">About</a></li></li>
+          <li><a href="#services" class="page-scroll">Services</a></li>
+
+<script>
+// Scroll handler for index.html
+document.querySelector('a[href="#services"]').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('services').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+});
+
+// Handle initial load with hash
+window.addEventListener('DOMContentLoaded', function() {
+    if (window.location.hash === '#services') {
+        setTimeout(() => {
+            document.getElementById('services').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }, 300);
+    }
+});
+</script>
+          <li><a href="portfoilo.html">Projects</a></li>
+          <li><a href="contact.html">Contact Us</a></li></li>
+          <li><a href="cart.html">Cart</a></li></li>
+          <li><a href="esitmator.html">Cost Estimator</a></li></li>
+        </ul>
+      </div>
+      <!-- /.navbar-collapse -->
+    </div>
+  </nav>
+  <!-- Header -->
+  <header id="header">
+    <div class="intro">
+      <div class="overlay">
+        <div class="container">
+          <div class="row">
+            <div class="intro-text">
+              <h1><strong>Design Dwell</strong> <span>-</span>Interior Design Studio</h1>
+              <p>Designing Dreams, Crafting Elegance</p>
+              <a href="style-quiz.html" class="btn btn-custom btn-lg">Choose your own design</a>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</header>
+
+<style>
+  .intro {
+      background: url('img/bg_2.jpg') no-repeat center center/cover;
+      height: 100vh; /* Adjust as needed */
+      position: relative;
+  }
+</style>
+
+  <!-- About Section -->
+  <div id="about">
+    <div class="container">
+      <div class="section-title text-center center">
+        <h2>Our Story</h2>
+        <hr>
+      </div>
+      <div class="row">
+        <div class="col-xs-12 col-md-6 text-center"> <img src="img/about us.jpg" class="img-responsive" alt=""> </div>
+        <div class="col-xs-12 col-md-6">
+          <div class="about-text">
+            <h3>The Studio</h3>
+            <p>Your home is more than just walls—it's a reflection of your style and personality. At Design Dwell,
+              we bring elegance and functionality together, turning spaces into stunning masterpieces. Whether modern,
+              classic, or eclectic, our expert designers craft interiors that feel like home. Let’s create a space
+              you’ll love, effortlessly!</p>
+            <h3>How We Work</h3>
+            <p>Share your vision with us! Based on your preferences, we create a personalized design. We collaborate
+              with you to fine-tune the design. Our team handles everything. Step into a beautifully designed space that
+              reflects your personality and enhances your lifestyle.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Services Section -->
+  <div id="services">
+    <div class="container">
+      <div class="col-md-10 col-md-offset-1 section-title text-center">
+        <h2>Our Services</h2>
+        <hr>
+        <p>Versatile Solutions, Unmatched Quality – Tailored for You!</p>
+      </div>
+      <div class="row">
+        <div class="col-xs-12 col-sm-4 service">
+          <img src="img/residential-design.jpg" class="img-responsive" alt="Project Title">
+          <h3>Residential Design</h3>
+          <p>
+              Our residential design services transform houses into personalized havens of comfort and style. 
+              From modern minimalism to timeless elegance, we craft spaces that reflect your personality while 
+              ensuring functionality and warmth. Let’s create a home you’ll love to live in.
+          </p>
+          <a href="design1.html" class="btn btn-custom">View More</a>
+          
+      </div>
+      
+      <style>
+        .btn-custom {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #a4c639; /* Adjust color as needed */
+            color: white;
+            text-decoration: none;
+            font-size: 1em;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+      
+        .btn-custom:hover {
+            background-color: #8fa12e; /* Slightly darker on hover */
+        }
+      </style>
+      
+      <div class="col-xs-12 col-sm-4 service">
+        <img src="img/g2.jpg" class="img-responsive" alt="Project Title">
+        <h3>Office Design</h3>
+        <p>
+            Our office design services create inspiring, functional workspaces that enhance productivity and reflect 
+            your brand identity. From sleek modern layouts to collaborative environments, we design spaces that foster 
+            creativity and efficiency. Elevate your workplace with style and purpose.
+        </p>
+        <a href="design2.html" class="btn btn-custom">View More</a>
+    </div>
+    
+    <style>
+      .btn-custom {
+          display: inline-block;
+          padding: 10px 20px;
+          background-color: #a4c639; /* Adjust color as needed */
+          color: white;
+          text-decoration: none;
+          font-size: 1em;
+          border-radius: 5px;
+          transition: 0.3s;
+      }
+    
+      .btn-custom:hover {
+          background-color: #8fa12e; /* Slightly darker on hover */
+      }
+    </style>
+    
+    <div class="col-xs-12 col-sm-4 service">
+      <img src="img/commercial-design.jpg" class="img-responsive" alt="Project Title">
+      <h3>Commercial Design</h3>
+      <p>
+          Our commercial design services blend aesthetics with functionality to create inviting and efficient spaces
+          for businesses. Whether it’s a retail store, restaurant, or showroom, we craft environments that enhance
+          customer experience and reflect your brand’s identity. Elevate your business with a space that stands out.
+      </p>
+      <a href="design.html" class="btn btn-custom">View More</a>
+  </div>
+  
+  <style>
+    .btn-custom {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #a4c639; /* Adjust color as needed */
+        color: white;
+        text-decoration: none;
+        font-size: 1em;
+        border-radius: 5px;
+        transition: 0.3s;
+    }
+  
+    .btn-custom:hover {
+        background-color: #8fa12e; /* Slightly darker on hover */
+    }
+  </style>
+  
+      </div>
+    </div>
+  </div>
+  
+
+<!-- Footer Section -->
+<footer id="footer">
+  <div class="container text-center">
+      <div class="row">
+          <div class="col-md-6">
+              <h4>Contact Us</h4>
+              <p><strong>Design Dwell</strong></p>
+              <p>500033, Jubilee Hills, Hyderabad, Telangana, India</p>
+              <p>Email: info@designdwell.com</p>
+              <p>Phone: +91 98765 43210</p>
+          </div>
+          <div class="col-md-6">
+              <h4>Follow Us</h4>
+              <ul class="social-icons">
+                  <li><a href="https://www.facebook.com/share/16UoKJTqnf/?mibextid=wwXIfr" target="_blank"><i class="fa fa-facebook"></i></a></li>
+                  <li><a href="https://x.com/syedrafey86?s=11" target="_blank"><i class="fa fa-twitter"></i></a></li>
+                  <li><a href="https://www.instagram.com/syedrafey82?igsh=ZHY0dTVtOGtuOWZl&utm_source=qr" target="_blank"><i class="fa fa-instagram"></i></a></li>
+                  <li><a href="https://www.linkedin.com/in/syed-abdul-rafey-776866352?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank"><i class="fa fa-linkedin"></i></a></li>
+              </ul>
+          </div>
+      </div>
+      <hr>
+      <p class="copyright">© 2025 Design Dwell. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .social-icons {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+  }
+
+  .social-icons li {
+      display: inline-block;
+  }
+
+  .social-icons li a {
+      color: #fff;
+      font-size: 20px;
+      transition: 0.3s;
+      padding: 10px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+
+  .social-icons li a:hover {
+      color: #f39c12;
+      background-color: rgba(255, 255, 255, 0.2);
+      text-decoration: none;
+  }
+</style>
+
+  <script type="text/javascript" src="js/jquery.1.11.1.js"></script>
+  <script type="text/javascript" src="js/bootstrap.js"></script>
+  <script type="text/javascript" src="js/SmoothScroll.js"></script>
+  <script type="text/javascript" src="js/nivo-lightbox.js"></script>
+  <script type="text/javascript" src="js/jquery.isotope.js"></script>
+  <script type="text/javascript" src="js/jqBootstrapValidation.js"></script>
+  <script type="text/javascript" src="js/contact_me.js"></script>
+  <script type="text/javascript" src="js/main.js"></script>
+</body>
+
+</html>
+

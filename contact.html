@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  
+  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Dwell</title>
+  <meta name="description" content="">
+  <meta name="author" content="">
+
+  <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+  <link rel="stylesheet" type="text/css" href="fonts/font-awesome/css/font-awesome.css">
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+
+  <style>
+    /* Navbar Brand (Design Dwell) */
+    .navbar-brand {
+      color: #ffcc00 !important; /* Bright yellow for visibility */
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+    /* Header Title (Design Dwell - Interior Design Studio) */
+    .intro-text h1 strong {
+      color: #ffcc00; /* Bright yellow */
+    }
+
+    /* Footer Copyright (Design Dwell) */
+    #footer p {
+      color: #ffcc00;
+      font-weight: bold;
+    }
+
+    /* Navbar Background */
+    #menu {
+      background: none !important;
+      background-color: transparent !important;
+    }
+
+    /* Hide Intro Text */
+    #header .intro-text {
+      display: none;
+    }
+
+    /* Social Icons Styling */
+    .social-icons {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0;
+      display: flex;
+      justify-content: center; /* Centers icons horizontally */
+      gap: 15px; /* Spacing between icons */
+    }
+
+    .social-icons li {
+      display: inline-block;
+    }
+
+    .social-icons li a {
+      color: #fff;
+      font-size: 20px;
+      transition: 0.3s ease-in-out;
+    }
+
+    .social-icons li a:hover {
+      color: #ffcc00; /* Changes color on hover */
+    }
+  </style>
+  <style>
+  /* --- Paste AFTER existing estimator CSS (scoped fixes) --- */
+
+/* Use flex only for the top-level left/right columns
+   (prevents interfering with nested .row inside left column) */
+#cost-estimator .card-body > .row {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* Left and right columns sizing */
+#cost-estimator .col-lg-7 {
+  flex: 1 1 0;
+  max-width: 68%;
+  padding-right: 24px; /* keep space between columns */
+  box-sizing: border-box;
+}
+#cost-estimator aside.col-lg-5 {
+  flex: 0 0 32%;
+  max-width: 32%;
+  box-sizing: border-box;
+}
+
+/* Keep nested rows inside the left column behaving like normal Bootstrap rows */
+#cost-estimator .col-lg-7 .row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Make half-width inner columns predictable (length/width inputs etc) */
+#cost-estimator .col-lg-7 .col-xs-6,
+#cost-estimator .col-lg-7 .col-xs-12 {
+  flex: 0 0 50%;
+  max-width: 50%;
+  box-sizing: border-box;
+  padding-left: 0;
+  padding-right: 8px;
+}
+
+/* If a nested block should be full width, use .full-col helper */
+#cost-estimator .col-lg-7 .full-col { flex-basis:100%; max-width:100%; padding-right:0; }
+
+/* Pill groups: tidy stacking and consistent width */
+#cost-estimator .pill-group {
+  display:flex;
+  gap:12px 14px;
+  flex-wrap:wrap;
+  align-items:flex-start;
+}
+#cost-estimator .pill-column { flex-direction:column; }
+
+/* Make pill items consistent size (prevent weird wrapping) */
+#cost-estimator .option-pill,
+#cost-estimator .pill {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  padding:10px 18px !important;
+  border-radius:999px !important;
+  min-height:44px;
+  box-sizing:border-box;
+  white-space:nowrap;
+  position:relative !important;
+  margin:0 !important;
+}
+
+/* Ensure extras labels stack neatly inside their column */
+#cost-estimator .bg-light, 
+#cost-estimator .extras-and-style { word-break:normal; }
+
+/* Calculate button placement — keep it aligned under left column content */
+#cost-estimator .calc-area { display:flex; justify-content:flex-start; margin-top:12px; }
+
+/* Small screens: fall back to full width */
+@media (max-width:991px) {
+  #cost-estimator .card-body > .row { flex-direction:column; }
+  #cost-estimator .col-lg-7, #cost-estimator aside.col-lg-5 { max-width:100%; flex-basis:100%; padding-right:0; }
+  #cost-estimator .col-lg-7 .col-xs-6 { flex-basis:100%; max-width:100%; padding-right:0; }
+  #cost-estimator .pill-group { gap:10px; }
+  #cost-estimator .option-pill, #cost-estimator .pill { padding:10px 12px; min-height:40px; }
+  #cost-estimator .calc-area { justify-content:center; }
+}
+</style>
+</head>
+
+
+<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
+  <nav id="menu" class="navbar navbar-default navbar-fixed-top">
+    <div class="container">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-menu">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand page-scroll" href="#page-top">Design Dwell</a>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navbar-menu">
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html">Services</a></li>
+          <li><a href="portfoilo.html">Project</a></li>
+          <li><a href="cart.html">Cart</a></li></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="esitmator.html">Cost Estimator</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="header">
+    <div class="intro">
+      <div class="overlay">
+        <div class="container">
+          <div class="row">
+            <div class="intro-text">
+              <h1><strong>Design Dwell</strong> - Interior Design Studio</h1>
+              <p>Designing Dreams, Crafting Elegance</p>
+              <a href="#about" class="btn btn-custom btn-lg page-scroll">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="contact">
+    <div class="container">
+      <div class="section-title text-center">
+        <h2>Contact Us</h2>
+        <hr>
+        <p>Let's Connect & Create – Reach Out to Bring Your Vision to Life.</p>
+      </div>
+      <div class="row">
+        <div class="col-md-4">
+          <h3>Contact Info</h3>
+          <div class="contact-item"> <span>Address</span>
+            <p>500033 Jubilee Hills,<br> Hyderabad, Telangana, India</p>
+          </div>
+          <div class="contact-item"> <span>Email</span>
+            <p>designdwell@studio.com</p>
+          </div>
+          <div class="contact-item"> <span>Phone</span>
+            <p>+91 9849274085</p>
+          </div>
+        </div>
+        <div class="col-md-8">
+          <h3>Leave us a message</h3>
+          <form action="contact.php" method="POST">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <input type="text" name="name" class="form-control" placeholder="Name" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <input type="email" name="email" class="form-control" placeholder="Email" required>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <textarea name="message" class="form-control" rows="4" placeholder="Message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-custom btn-lg" >Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Footer Code -->
+  <footer id="footer">
+    <div class="container text-center">
+      <div class="row">
+        <div class="col-md-6">
+          <h4>Contact Us</h4>
+          <p><strong>Design Dwell</strong></p>
+          <p>500033, Jubilee Hills, Hyderabad, Telangana, India</p>
+          <p>Email: info@designdwell.com</p>
+          <p>Phone: +91 98765 43210</p>
+        </div>
+        <div class="col-md-6">
+          <h4>Follow Us</h4>
+          <ul class="social-icons">
+            <li><a href="https://www.facebook.com/share/15J58a67f9/" target="_blank"><i class="fa fa-facebook"></i></a></li>
+            <li><a href="https://x.com/syedrafey86?s=11" target="_blank"><i class="fa fa-twitter"></i></a></li>
+            <li><a href="https://www.instagram.com/syedrafey82?igsh=ZHY0dTVtOGtuOWZl&utm_source=qr" target="_blank"><i class="fa fa-instagram"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/manoj-vishwanatham-950455323?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="fa fa-linkedin"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p class="copyright">© 2025 Design Dwell. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function submitMessage() {
+      alert("Your message has been sent successfully!");
+    }
+  </script>
+
+  <script src="js/jquery.1.11.1.js"></script>
+  <script src="js/bootstrap.js"></script>
+  <script src="js/SmoothScroll.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/jquery.1.11.1.js"></script>
+<script src="js/bootstrap.js"></script>
+<script src="js/SmoothScroll.js"></script>
+<script src="js/main.js"></script>
+
+<!-- ⭐ PASTE THE CONTACT FORM AJAX SCRIPT HERE ⭐ -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const contactForm = document.querySelector('form[action="contact.php"]');
+  if (!contactForm) return;
+
+  contactForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const btn = contactForm.querySelector('button[type="submit"]');
+    btn.disabled = true;
+
+    const fd = new FormData(contactForm);
+
+    fetch('contact.php', { method: 'POST', body: fd })
+      .then(r => r.json())
+      .then(res => {
+        alert(res.message || 'Response received');
+        if (res.status === 'success') contactForm.reset();
+      })
+      .catch(err => {
+        console.error(err);
+        alert('Network error. Please try again.');
+      })
+      .finally(() => (btn.disabled = false));
+  });
+});
+</script>
+
+</body>
+</html>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+/* =========================
+   style.override.css — Site-level polished overrides
+   Use this to ensure consistent, premium backgrounds and navbar.
+   Load before estimator.css (estimator.css should be last)
+   ========================= */
+
+/* Global body background and base text */
+body {
+  background: linear-gradient(180deg,#f8fbf8 0%, #ffffff 60%);
+  color: #222;
+  -webkit-font-smoothing:antialiased;
+  font-family: "Roboto", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Subtle page container centering rule */
+.container { max-width: 1200px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+
+/* Navbar: lift and subtle glass effect */
+#menu.navbar {
+  background: rgba(255,255,255,0.96);
+  box-shadow: 0 8px 24px rgba(12,18,20,0.06);
+  border: none;
+  padding: 10px 0;
+  transition: background 220ms ease, box-shadow 220ms ease;
+}
+#menu .navbar-brand {
+  font-weight:800;
+  letter-spacing:0.2px;
+  color: #2f8f57 !important;
+  font-size:1.05rem;
+}
+#menu .navbar-nav > li > a {
+  color: #2f8f57 !important;
+  font-weight:700;
+  padding: 10px 14px;
+}
+#menu .navbar-nav > li > a:hover { color: color-mix(in srgb, #2f8f57 80%, black 10%) !important; }
+
+/* Footer polish */
+#footer { background: linear-gradient(180deg,#f7faf7,#eef7ef); padding:38px 0 56px; color:#515151; }
+#footer h4 { color:#2b2b2b; font-weight:700; }
+#footer .social-icons li { display:inline-block; margin-right:10px; }
+#footer .copyright { color:#8b8b8b; margin-top:12px; }
+
+/* Buttons across site */
+.btn { border-radius:10px; padding:8px 14px; transition: transform 160ms ease, box-shadow 160ms ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(12,18,20,0.06); }
+
+/* Utility small text */
+.small { font-size:13px; color:#6e6e6e; }
+
+/* Ensure form inputs are consistent sitewide */
+input.form-control, select.form-select, textarea.form-control {
+  border-radius:10px; border:1px solid #ebeef0; padding:10px 12px;
+}
+
+/* Responsive utilities */
+@media (max-width:768px){
+  #menu.navbar { padding: 8px 0; }
+}

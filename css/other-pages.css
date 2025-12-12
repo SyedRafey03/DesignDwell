@@ -1,0 +1,284 @@
+/* other-pages.css
+   Advanced interior-page UI kit
+   Drop-in, mobile-first, optimized
+*/
+
+/* -------------------------
+   Theme tokens (CSS variables)
+   ------------------------- */
+:root{
+  /* color system */
+  --bg: #0f1720;           /* deep page bg for interior pages */
+  --surface: #0b1220;      /* card surface */
+  --muted: #8b97a6;
+  --primary: #7ac142;      /* accent (matches site green) */
+  --primary-600: #6fb03a;
+  --accent: #6ccfff;
+  --danger: #ff6b6b;
+
+  /* type */
+  --font-sans: "Poppins", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text: #e6eef6;
+  --lead: #c8d3dd;
+
+  /* spacing scale */
+  --space-xs: 6px;
+  --space-sm: 12px;
+  --space: 20px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+
+  /* layout */
+  --container-max: 1200px;
+  --radius: 14px;
+  --glass: rgba(255,255,255,0.04);
+
+  /* motion */
+  --timing-fast: 160ms;
+  --timing-med: 300ms;
+  --timing-slow: 560ms;
+  --ease: cubic-bezier(.2,.9,.3,1);
+  --shadow-1: 0 6px 20px rgba(2,6,23,0.6);
+}
+
+/* Small accessibility toggle for high contrast pages */
+[data-contrast="high"]{
+  --text: #ffffff;
+  --muted: #cfd8e3;
+  --glass: rgba(255,255,255,0.06);
+}
+
+/* -------------------------
+   Base page layout & scope
+   ------------------------- */
+body.other-page {
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg) 0%, #061018 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+/* Constrain content on inner pages */
+.page-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: calc(var(--space) * 1.2);
+}
+
+/* Hero for sub-pages (smaller than homepage hero) */
+.subpage-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space);
+  align-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  padding: var(--space-lg);
+  border-radius: calc(var(--radius) * 1.1);
+  box-shadow: var(--shadow-1);
+  position: relative;
+  overflow: hidden;
+}
+.subpage-hero .title {
+  font-size: clamp(20px, 3.6vw, 38px);
+  letter-spacing: -0.6px;
+  margin: 0 0 8px 0;
+  text-transform: none;
+  color: var(--text);
+}
+.subpage-hero .subtitle {
+  color: var(--lead);
+  font-size: 15px;
+  margin: 0;
+}
+
+/* -------------------------
+   Two-column content layout
+   ------------------------- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--space);
+  align-items: start;
+}
+@media (max-width: 980px){ .grid-2{ grid-template-columns: 1fr; } }
+
+/* Main article */
+.article {
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+  padding: var(--space);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgba(2,6,23,0.45);
+  overflow: hidden;
+}
+/* Article header */
+.article .meta {
+  display:flex;
+  gap: 12px;
+  align-items:center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.article h1 { font-size: 28px; margin: 0 0 12px 0; color: var(--text); }
+
+/* Typography niceties */
+.article p { color: var(--lead); margin: 0 0 18px 0; }
+.article p.lead { font-size: 18px; color: var(--text); font-weight: 500; }
+
+/* Smart blockquote */
+.article blockquote {
+  border-left: 4px solid var(--primary);
+  margin: 18px 0;
+  padding: 12px 18px;
+  background: rgba(122,193,66,0.03);
+  color: #d9edd0;
+  border-radius: 8px;
+  font-style: italic;
+}
+
+/* Code block */
+.article pre {
+  background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.2));
+  padding: 16px;
+  border-radius: 12px;
+  overflow:auto;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+  font-size: 13px;
+  color: #c8e6ff;
+}
+
+/* -------------------------
+   Right column / aside
+   ------------------------- */
+.aside {
+  position: sticky;
+  top: 110px;
+  height: fit-content;
+  align-self: start;
+  gap: 14px;
+  display:flex;
+  flex-direction: column;
+}
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+}
+.card .label { font-size: 12px; color: var(--muted); text-transform: uppercase; }
+
+/* feature list */
+.feature {
+  display:flex; gap:12px; align-items:flex-start;
+}
+.feature .dot {
+  min-width:38px; height:38px; border-radius:10px;
+  display:inline-grid; place-items:center; background:linear-gradient(180deg,var(--glass),transparent);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+}
+.feature strong{ display:block; color:var(--text); }
+
+/* -------------------------
+   Cards & interactive lists (micro-interactions)
+   ------------------------- */
+.card-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.card--interactive {
+  transform-origin: center;
+  transition: transform var(--timing-med) var(--ease), box-shadow var(--timing-med) var(--ease);
+}
+.card--interactive:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 22px 45px rgba(2,6,23,0.6);
+}
+.card--media { overflow:hidden; border-radius:12px; position:relative; }
+
+/* subtle tilt using pointer */
+.card--interactive:active { transform: translateY(-2px) scale(0.999); transition-duration:120ms; }
+
+/* tag pills */
+.pill { display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(122,193,66,0.12); color:var(--primary); font-weight:600; font-size:13px; }
+
+/* -------------------------
+   Fancy form elements (accessible)
+   ------------------------- */
+.form-adv { display:grid; gap:10px; }
+.input {
+  display:block; width:100%; padding:12px 14px; border-radius:10px; background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.04); color:var(--text); font-size:15px;
+  transition: box-shadow var(--timing-fast) var(--ease), border-color var(--timing-fast) var(--ease);
+}
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 6px 18px rgba(122,193,66,0.08);
+}
+
+/* fancy file/upload */
+.upload-drop {
+  border: 2px dashed rgba(255,255,255,0.03); padding:18px; border-radius:12px; text-align:center;
+}
+.upload-drop.hover { border-color: var(--primary); background: rgba(122,193,66,0.015); }
+
+/* -------------------------
+   Table (data) presentation
+   ------------------------- */
+.table-adv { width:100%; border-collapse:collapse; font-size:14px; }
+.table-adv thead th { text-align:left; color:var(--muted); font-weight:600; padding:10px 12px; font-size:13px; }
+.table-adv tbody td { padding:12px; border-top:1px solid rgba(255,255,255,0.03); color:var(--lead); }
+.table-adv tbody tr:hover td { background: rgba(255,255,255,0.01); }
+
+/* -------------------------
+   Tiny utilities
+   ------------------------- */
+.row { display:flex; gap:var(--space); }
+.col { flex:1; }
+.center { display:grid; place-items:center; }
+.mb-8{ margin-bottom:8px; } .mb-12{ margin-bottom:12px; }
+
+/* -------------------------
+   Micro-interactions (animated underline & focus ring)
+   ------------------------- */
+.link-underline {
+  position:relative; color:var(--accent); text-decoration:none; font-weight:600;
+}
+.link-underline::after{
+  content:""; position:absolute; left:0; bottom:-4px; height:3px; width:0;
+  background:linear-gradient(90deg,var(--primary),var(--accent)); border-radius:999px;
+  transition: width var(--timing-med) var(--ease);
+}
+.link-underline:hover::after{ width:100%; }
+
+/* -------------------------
+   Smooth reveal on scroll (prefers-reduced-motion safe)
+   ------------------------- */
+.reveal {
+  opacity:0; transform: translateY(14px); transition: opacity var(--timing-slow) var(--ease), transform var(--timing-slow) var(--ease);
+}
+.reveal.is-visible { opacity:1; transform:none; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .card--interactive, .link-underline::after, .reveal { transition:none !important; transform:none !important; }
+}
+
+/* -------------------------
+   Dark/Light alternate (simple toggle hook)
+   ------------------------- */
+.theme-light .article { background: #ffffff; color:#222; }
+.theme-light :root { --primary: #2b8a3e; --text: #111; }
+
+/* -------------------------
+   Print optimizations
+   ------------------------- */
+@media print{
+  body.other-page{ background: #fff; color: #000; }
+  .aside, .card { box-shadow:none; background:transparent; }
+  .subpage-hero{ display:none; }
+}

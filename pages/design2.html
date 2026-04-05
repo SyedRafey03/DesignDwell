@@ -5,7 +5,7 @@
     <!-- Mobile Specific Meta -->
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <!-- Favicon-->
-    <link rel="shortcut icon" href="img/fav.png">
+    <link rel="shortcut icon" href="../img/fav.png">
     <!-- Author Meta -->
     <meta name="author" content="colorlib">
     <!-- Meta Description -->
@@ -19,16 +19,17 @@
 
     <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,400,300,500,600,700" rel="stylesheet">
     <!-- CSS -->
-    <link rel="stylesheet" href="css/linearicons.css">
-    <link rel="stylesheet" href="css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/bootstrap.css">
-    <link rel="stylesheet" href="css/magnific-popup.css">
-    <link rel="stylesheet" href="css/nice-select.css">
-    <link rel="stylesheet" href="css/animate.min.css">
-    <link rel="stylesheet" href="css/owl.carousel.css">
-    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="../css/linearicons.css">
+    <link rel="stylesheet" href="../css/font-awesome.min.css">
+    <link rel="stylesheet" href="../css/bootstrap.css">
+    <link rel="stylesheet" href="../css/magnific-popup.css">
+    <link rel="stylesheet" href="../css/nice-select.css">
+    <link rel="stylesheet" href="../css/animate.min.css">
+    <link rel="stylesheet" href="../css/owl.carousel.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <!-- Custom CSS for Animations and Styling -->
     <style>
-        /* Popup Animation for All Images */
+        /* Popup Animation for Images */
         .project-details-left img {
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
@@ -36,6 +37,72 @@
         .project-details-left img:hover {
             transform: scale(1.05);
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Colorful Text Styling */
+        h1.text-white {
+            color: #ff6f61 !important; /* Coral color */
+        }
+
+        h3.pb-20 {
+            color: #2c3e50; /* Dark blue */
+        }
+
+        p {
+            color: #34495e; /* Dark gray */
+        }
+
+        .names li {
+            color: #e74c3c; /* Red */
+            font-weight: bold;
+        }
+
+        .desc li {
+            color: #3498db; /* Blue */
+        }
+
+        .btn-danger {
+            background-color: #e74c3c; /* Red */
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b; /* Darker red */
+        }
+
+        .star .fa-star.checked {
+            color: #f1c40f; /* Yellow for stars */
+        }
+
+        /* Footer Styling */
+        #footer {
+            background: #222;
+            color: #fff;
+            padding: 40px 0;
+            font-size: 14px;
+        }
+
+        #footer h4 {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #f39c12; /* Orange */
+        }
+
+        #footer .social-icons li a {
+            color: #fff;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        #footer .social-icons li a:hover {
+            color: #f39c12; /* Orange */
+        }
+
+        .copyright {
+            margin-top: 10px;
+            font-size: 12px;
+            opacity: 0.8;
         }
     </style>
 </head>
@@ -46,10 +113,10 @@
             <div class="row align-items-center justify-content-between d-flex">
                 <nav id="nav-menu-container">
                     <ul class="nav-menu">
-                        <li class="menu-active"><a href="index.html">Home</a></li>
-                        
+                        <li class="menu-active"><a href="../index.html">Home</a></li>
+                       
                         <li><a href="about.html">About</a></li>
-                        <li><a href="index.html">Services</a></li>
+                        <li><a href="../index.html">Services</a></li>
                         <li><a href="portfoilo.html">Projects</a></li>
                         <li><a href="cart.html">Cart</a></li></li>
                         <li><a href="contact.html">Contact</a></li>
@@ -59,36 +126,35 @@
         </div>
     </header><!-- #header -->
 
-    <!-- Start banner Area -->
+    <!-- Start Banner Area -->
     <section class="banner-area relative" id="home">
         <div class="overlay overlay-bg"></div>
         <div class="container">
             <div class="row d-flex align-items-center justify-content-center">
                 <div class="about-content col-lg-12">
                     <h1 class="text-white">
-                        Commerical Design Details
+                        Office Design Details
                     </h1>
-                    <p class="text-white link-nav"><a href="index.html">Home </a> <span class="lnr lnr-arrow-right"></span></p>
+                    <p class="text-white link-nav"><a href="../index.html">Home </a> <span class="lnr lnr-arrow-right"></span></p>
                 </div>
             </div>
         </div>
     </section>
-    <!-- End banner Area -->
+    <!-- End Banner Area -->
 
-    <!-- Start project-details Area -->
+    <!-- Start Project-Details Area -->
     <section class="project-details-area section-gap">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6 project-details-left">
-                    <img class="img-fluid" src="img/industrial.jpg" width="555" height="469" alt="">
+                    <img class="img-fluid" src="../img/office.webp" width="555" height="469" alt="">
                 </div>
                 <div class="col-lg-6 project-details-right">
-                    <h3 class="pb-20">Industrial Design</h3>
+                    <h3 class="pb-20">Office Room</h3>
                     <p>
-                        Transform your vision into reality with our cutting-edge industrial design solutions tailored for
-                        functionality, efficiency, and market success. We specialize in designing ergonomic,
-                        high-performance, and aesthetically refined products that align with your brand identity and user
-                        needs.
+                        A well-designed office room enhances productivity, creativity, and comfort while reflecting the
+                        brand’s identity and professionalism. Our office interior design solutions focus on creating
+                        functional, stylish, and efficient workspaces tailored to modern business needs.
                     </p>
                     <div class="details-info d-flex flex-row">
                         <ul class="names">
@@ -106,11 +172,10 @@
                                     <span class="fa fa-star checked"></span>
                                 </div>
                             </li>
-                            <li>:Samaira Reddy</li>
+                            <li>: Zara Menon</li>
                             <li>: ₹2,29999</li>
                         </ul>
                     </div>
-                    <!-- Free Book Consultation Button with Redirect -->
                     <div class="mt-4">
                         <a href="contact.html">
                             <button class="btn btn-danger px-4 py-2" style="border-radius: 30px; font-weight: bold;">
@@ -122,31 +187,33 @@
             </div>
             <div class="col-lg-12 project-desc mt-60">
                 <p>
-                    Our team combines innovation, engineering expertise, and advanced technology to create solutions that
-                    are not only visually appealing but also optimized for manufacturability and durability.
+                    From ergonomic furniture and smart storage solutions to optimized lighting and acoustics, every element
+                    is carefully chosen to ensure a seamless work environment. Neutral color palettes with bold accent tones
+                    create a sophisticated yet inspiring ambiance, while greenery and natural materials promote a refreshing
+                    atmosphere.
                     <br><br>
-                    From concept development and 3D modeling to prototyping and final production, we ensure a seamless
-                    process with attention to detail at every stage. Whether you need consumer electronics, automotive
-                    components, machinery, or smart devices, our designs prioritize usability, cost-effectiveness, and
-                    sustainability.
+                    Whether you prefer a sleek minimalist look, a contemporary open-plan layout, or a warm executive-style
+                    setting, our designs balance aesthetics and functionality. We integrate smart technology, adaptable
+                    layouts, and high-quality materials to enhance both comfort and efficiency, turning your office into a
+                    productive and inspiring workspace.
                 </p>
             </div>
         </div>
     </section>
+    <!-- End Project-Details Area -->
 
+    <!-- Start Meeting Room Section -->
     <section class="project-details-area section-gap">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6 project-details-left">
-                    <img class="img-fluid" src="img/biopholic.webp" width="555" height="469" alt="">
+                    <img class="img-fluid" src="../img/meeting.png" width="555" height="469" alt="">
                 </div>
                 <div class="col-lg-6 project-details-right">
-                    <h3 class="pb-20">Biophilic Design</h3>
+                    <h3 class="pb-20">Meeting Room</h3>
                     <p>
-                        Biophilic design seamlessly integrates nature into built environments, creating spaces that enhance
-                        well-being, productivity, and sustainability. By incorporating natural elements like greenery,
-                        natural light, organic materials, and water features, this design approach fosters a deep connection
-                        between people and their surroundings.
+                        A well-designed office meeting room fosters collaboration, enhances communication, and creates a
+                        professional atmosphere for discussions and decision-making.
                     </p>
                     <div class="details-info d-flex flex-row">
                         <ul class="names">
@@ -164,11 +231,10 @@
                                     <span class="fa fa-star"></span>
                                 </div>
                             </li>
-                            <li>: Vivaan Nair</li>
-                            <li>: ₹8,69999</li>
+                            <li>: Rohan Kapoor</li>
+                            <li>: ₹12,9999</li>
                         </ul>
                     </div>
-                    <!-- Free Book Consultation Button with Redirect -->
                     <div class="mt-4">
                         <a href="contact.html">
                             <button class="btn btn-danger px-4 py-2" style="border-radius: 30px; font-weight: bold;">
@@ -180,31 +246,34 @@
             </div>
             <div class="col-lg-12 project-desc mt-60">
                 <p>
-                    Our biophilic design solutions are crafted to improve air quality, reduce stress, and promote a
-                    sense of calm and balance. Whether it's residential, commercial, or urban spaces, we use innovative
-                    techniques such as living walls, indoor gardens, sustainable materials, and biomimicry-inspired
-                    architecture to bring nature closer to you.
+                    Our meeting room interiors are designed with a perfect blend of functionality and aesthetics,
+                    ensuring a comfortable and efficient space for brainstorming sessions, client meetings, and team
+                    discussions.
                     <br><br>
-                    Embrace a healthier, more inspiring environment with biophilic design that transforms spaces into
-                    vibrant, refreshing, and sustainable sanctuaries. Let nature shape your surroundings—connect with us
-                    to create your perfect biophilic space today!
+                    We incorporate ergonomic seating, soundproofing, and optimal lighting to create a distraction-free
+                    environment. High-quality conference tables, integrated technology solutions, and seamless
+                    connectivity options ensure smooth presentations and virtual meetings. Neutral color palettes with
+                    modern accents provide a sleek, sophisticated look while maintaining a welcoming and focused
+                    ambiance.
                 </p>
             </div>
         </div>
     </section>
+    <!-- End Meeting Room Section -->
 
+    <!-- Start Workspace Section -->
     <section class="project-details-area section-gap">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6 project-details-left">
-                    <img class="img-fluid" src="img/entertainment.jpg" width="555" height="469" alt="">
+                    <img class="img-fluid" src="../img/workspace.avif" width="555" height="469" alt="">
                 </div>
                 <div class="col-lg-6 project-details-right">
-                    <h3 class="pb-20">Entertainment & Recreational Design</h3>
+                    <h3 class="pb-20">Workspace</h3>
                     <p>
-                        Whether you're designing a theater, gaming zone, gym, spa, amusement center, sports facility, or event
-                        venue, we bring creativity, technology, and functionality together to deliver exceptional designs
-                        tailored to your needs.
+                        Looking for a professional and inspiring workspace to elevate your business? Our fully-equipped office
+                        workspace offers the perfect blend of comfort, convenience, and functionality to help you and your team
+                        thrive.
                     </p>
                     <div class="details-info d-flex flex-row">
                         <ul class="names">
@@ -222,11 +291,10 @@
                                     <span class="fa fa-star checked"></span>
                                 </div>
                             </li>
-                            <li>: Aarav Mehta</li>
-                            <li>: ₹11,65,559</li>
+                            <li>: Vihaan Sharma</li>
+                            <li>: ₹12,9999</li>
                         </ul>
                     </div>
-                    <!-- Free Book Consultation Button with Redirect -->
                     <div class="mt-4">
                         <a href="contact.html">
                             <button class="btn btn-danger px-4 py-2" style="border-radius: 30px; font-weight: bold;">
@@ -238,18 +306,21 @@
             </div>
             <div class="col-lg-12 project-desc mt-60">
                 <p>
-                    Our expertise includes thematic interiors, advanced acoustics, dynamic lighting, and interactive
-                    elements, ensuring that every space is visually stunning and operationally efficient. From concept
-                    development to final execution, our team works closely with clients to craft vibrant, high-energy, and
-                    experience-driven environments that leave a lasting impact.
+                    Discover a premium office workspace designed to enhance productivity and efficiency. This fully
+                    furnished office offers a modern and spacious layout, equipped with ergonomic desks, chairs, and ample
+                    storage solutions.
                     <br><br>
-                    At Design Dwell, we combine cutting-edge technology, unique aesthetics, and industry expertise to
-                    design spaces that engage, entertain, and inspire. Whether you need a modern fitness studio, a luxurious
-                    spa retreat, or a high-tech e-sports arena, we make your vision a reality.
+                    High-speed internet ensures seamless connectivity, while well-equipped conference rooms provide the
+                    perfect setting for meetings and presentations. Enjoy comfortable breakout and lounge areas for
+                    relaxation, along with 24/7 access and top-tier security for peace of mind. Located in a prime business
+                    district, this workspace is easily accessible and surrounded by dining, transport, and essential
+                    amenities. Ideal for startups, freelancers, and growing teams, this office is the perfect environment to
+                    work, collaborate, and thrive. Schedule a tour today and secure your ideal workspace!
                 </p>
             </div>
         </div>
     </section>
+    <!-- End Workspace Section -->
 
     <!-- Footer Section -->
     <footer id="footer">
@@ -271,11 +342,6 @@
                         <li><a href="https://www.linkedin.com/in/syed-abdul-rafey-776866352?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank"><i class="fa fa-linkedin"></i></a></li>
                     </ul>
                 </div>
-            </div>
-            <hr>
-            <p class="copyright">© 2025 Design Dwell. All Rights Reserved.</p>
-        </div>
-    </footer>
             </div>
             <hr>
             <p class="copyright">© 2025 Design Dwell. All Rights Reserved.</p>
@@ -328,19 +394,20 @@
         }
     </style>
 
-    <script src="js/vendor/jquery-2.2.4.min.js"></script>
+    <!-- Scripts -->
+    <script src="../js/vendor/jquery-2.2.4.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
-    <script src="js/vendor/bootstrap.min.js"></script>
+    <script src="../js/vendor/bootstrap.min.js"></script>
     <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBhOdIF3Y9382fqJYt5I_sswSrEw5eihAA"></script>
-    <script src="js/easing.min.js"></script>
-    <script src="js/hoverIntent.js"></script>
-    <script src="js/superfish.min.js"></script>
-    <script src="js/jquery.ajaxchimp.min.js"></script>
-    <script src="js/jquery.magnific-popup.min.js"></script>
-    <script src="js/owl.carousel.min.js"></script>
-    <script src="js/jquery.nice-select.min.js"></script>
-    <script src="js/mail-script.js"></script>
-    <script src="js/main.js"></script>
+    <script src="../js/easing.min.js"></script>
+    <script src="../js/hoverIntent.js"></script>
+    <script src="../js/superfish.min.js"></script>
+    <script src="../js/jquery.ajaxchimp.min.js"></script>
+    <script src="../js/jquery.magnific-popup.min.js"></script>
+    <script src="../js/owl.carousel.min.js"></script>
+    <script src="../js/jquery.nice-select.min.js"></script>
+    <script src="../js/mail-script.js"></script>
+    <script src="../js/main.js"></script>
 </body>
 
 </html>
